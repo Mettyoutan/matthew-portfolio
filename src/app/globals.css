@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vellum: #ecebe6;
+  --color-vellum-deep: #e3e2db;
+  --color-graphite: #191c1b;
+  --color-graphite-soft: #5a605b;
+  --color-revision: #b33a24;
+  --color-highlight: #e7c84b;
+  --color-rule: rgb(25 28 27 / 0.22);
+  --color-rule-soft: rgb(25 28 27 / 0.11);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, "SFMono-Regular", monospace;
+
+  --ease-draft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-vellum);
+    color: var(--color-graphite);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-revision);
+    color: var(--color-vellum);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-revision);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  * {
+    scrollbar-color: var(--color-graphite-soft) var(--color-vellum-deep);
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-vellum-deep);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-graphite-soft);
+    border: 2px solid var(--color-vellum-deep);
+  }
+}
+
+@layer components {
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .construction-grid {
+    background-image: linear-gradient(
+      to right,
+      var(--color-rule-soft) 1px,
+      transparent 1px
+    );
+    background-size: calc(100% / 4) 100%;
+  }
+
+  @media (min-width: 861px) {
+    .construction-grid {
+      background-size: calc(100% / 12) 100%;
+    }
+  }
+}
+
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .sheet {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes draw-x {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .draw-x {
+    transform-origin: left center;
+    animation: draw-x 900ms var(--ease-draft) both;
+  }
+
+  .settle {
+    animation: settle 800ms var(--ease-draft) both;
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-15T00:00:00.000Z",
+  "title": "Design System: Matthew Tan — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "vellum": {
+        "role": "neutral",
+        "displayName": "Drafting Vellum",
+        "canonical": "#ECEBE6",
+        "tonalRamp": ["#2b2d2a", "#454741", "#5f625c", "#797c75", "#94978f", "#afb2aa", "#cbc9c1", "#ecebe6"]
+      },
+      "vellum-deep": {
+        "role": "neutral",
+        "displayName": "Vellum Deep",
+        "canonical": "#E3E2DB",
+        "tonalRamp": ["#292b27", "#43453f", "#5d5f59", "#777972", "#91938c", "#acaea6", "#c7c6be", "#e3e2db"]
+      },
+      "graphite": {
+        "role": "primary",
+        "displayName": "Graphite Ink",
+        "canonical": "#191C1B",
+        "tonalRamp": ["#0b0d0c", "#191c1b", "#2e322f", "#464b48", "#5f6460", "#797e7a", "#949995", "#b0b4b0"]
+      },
+      "graphite-soft": {
+        "role": "neutral",
+        "displayName": "Graphite Soft",
+        "canonical": "#5A605B",
+        "tonalRamp": ["#1b1e1c", "#2f332f", "#454a45", "#5a605b", "#757b75", "#919791", "#adb3ad", "#cbd0ca"]
+      },
+      "revision": {
+        "role": "primary",
+        "displayName": "Revision Oxide",
+        "canonical": "#B33A24",
+        "tonalRamp": ["#3d140c", "#5c1d12", "#7a2718", "#992f1e", "#b33a24", "#c85a45", "#dd8a78", "#f0c4ba"]
+      },
+      "highlight": {
+        "role": "secondary",
+        "displayName": "Drafting Highlighter",
+        "canonical": "#E7C84B",
+        "tonalRamp": ["#3d320b", "#5c4b10", "#7a6415", "#997d1a", "#b39720", "#ccb43a", "#e0ce6e", "#f2e6a8"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name on the title sheet only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sheet headings such as Evidence over adjectives."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading copy, capped near 46–58ch."
+      },
+      "label": {
+        "displayName": "Label / Mono",
+        "purpose": "Measurements, metadata, sheet numbers, captions."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "draw-line",
+        "value": "900ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The dimension line draws from the left once on load."
+      },
+      {
+        "name": "settle",
+        "value": "800ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The title and summary settle from 10px below."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "snap-and-grid", "value": "861px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Sheet",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "A full-viewport drawing sheet with a 1px frame, header, body, and footer.",
+      "html": "<section class=\"ds-sheet\"><header class=\"ds-sheet__head\"><span>PORTFOLIO / 2026</span><span>JAKARTA, ID</span></header><div class=\"ds-sheet__body\"><p class=\"ds-label\">SHEET BODY</p></div><footer class=\"ds-sheet__foot\"><span>SCROLL TO EXPLORE</span><span>ISSUED 2026</span></footer></section>",
+      "css": ".ds-sheet{min-height:100svh;display:flex;flex-direction:column;background:var(--color-vellum,#ECEBE6);color:var(--color-graphite,#191C1B);border:1px solid color-mix(in srgb,var(--color-graphite,#191C1B) 30%,transparent);font-family:Archivo,system-ui,sans-serif}.ds-sheet__head,.ds-sheet__foot{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-graphite-soft,#5A605B)}.ds-sheet__head{border-bottom:1px solid color-mix(in srgb,var(--color-graphite,#191C1B) 30%,transparent)}.ds-sheet__foot{border-top:1px solid color-mix(in srgb,var(--color-graphite,#191C1B) 30%,transparent)}.ds-sheet__body{flex:1;padding:24px 20px}.ds-label{font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-graphite-soft,#5A605B)}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "refersTo": "title-block",
+      "description": "The framed metadata block anchored to the sheet; rows of label and value with a revision stamp.",
+      "html": "<aside class=\"ds-title-block\"><div class=\"ds-title-block__head\"><span>TITLE BLOCK</span><span class=\"ds-stamp\">REV A</span></div><dl><div><dt>ROLE</dt><dd>Computer Science student / Full-stack developer</dd></div><div><dt>BASED</dt><dd>Jakarta, ID</dd></div><div><dt>STATUS</dt><dd>Open to internships</dd></div><div><dt>SHEET</dt><dd>01 / 09</dd></div></dl></aside>",
+      "css": ".ds-title-block{background:var(--color-vellum,#ECEBE6);border:1px solid color-mix(in srgb,var(--color-graphite,#191C1B) 35%,transparent);font-family:Archivo,system-ui,sans-serif}.ds-title-block__head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid color-mix(in srgb,var(--color-graphite,#191C1B) 25%,transparent);font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-graphite-soft,#5A605B)}.ds-stamp{border:1px solid var(--color-revision,#B33A24);color:var(--color-revision,#B33A24);padding:2px 6px;transform:rotate(-2deg)}.ds-title-block dl{margin:0}.ds-title-block dl>div{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 12px;border-bottom:1px solid color-mix(in srgb,var(--color-graphite,#191C1B) 15%,transparent)}.ds-title-block dl>div:last-child{border-bottom:0}.ds-title-block dt{font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-graphite-soft,#5A605B)}.ds-title-block dd{margin:0;text-align:right;font-size:12px;line-height:1.35;color:var(--color-graphite,#191C1B)}"
+    },
+    {
+      "name": "Active Sheet Index",
+      "kind": "nav",
+      "refersTo": "mono-label",
+      "description": "The fixed right rail: inactive numbers in Graphite Soft, the active sheet on highlighter.",
+      "html": "<nav class=\"ds-index\"><a href=\"#top\" aria-current=\"location\" class=\"ds-index__item ds-index__item--active\"><span class=\"ds-index__num\">01</span><span class=\"ds-index__tick\"></span></a><a href=\"#about\" class=\"ds-index__item\"><span class=\"ds-index__num\">02</span><span class=\"ds-index__tick\"></span></a><span class=\"ds-index__item ds-index__item--future\"><span class=\"ds-index__num\">03</span><span class=\"ds-index__tick\"></span></span></nav>",
+      "css": ".ds-index{display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em}.ds-index__item{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--color-graphite-soft,#5A605B)}.ds-index__item--active{color:var(--color-graphite,#191C1B)}.ds-index__item--future{color:var(--color-graphite-soft,#5A605B);opacity:.75}.ds-index__num{line-height:1}.ds-index__item--active .ds-index__num{background:var(--color-highlight,#E7C84B);padding:2px 4px}.ds-index__tick{display:block;height:1px;width:20px;background:currentColor}.ds-index__item--active .ds-index__tick{width:36px}.ds-index__item:hover .ds-index__tick,.ds-index__item:focus-visible .ds-index__tick{width:28px}"
+    },
+    {
+      "name": "Dimension Line",
+      "kind": "custom",
+      "description": "A 1px measured line with end ticks and a centered label; only the line span animates.",
+      "html": "<div class=\"ds-dim\"><div class=\"ds-dim__line\"><span class=\"ds-dim__ink\"></span><span class=\"ds-dim__tick ds-dim__tick--left\"></span><span class=\"ds-dim__tick ds-dim__tick--right\"></span></div><span class=\"ds-dim__label\">SHEET WIDTH — 12 COL</span></div>",
+      "css": ".ds-dim{position:relative;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}.ds-dim__line{position:relative;height:1px;width:100%}.ds-dim__ink{position:absolute;inset:0;background:color-mix(in srgb,var(--color-graphite,#191C1B) 70%,transparent);transform-origin:left center;animation:ds-draw 900ms cubic-bezier(.16,1,.3,1) both}.ds-dim__tick{position:absolute;top:-5px;height:11px;width:1px;background:var(--color-graphite,#191C1B)}.ds-dim__tick--left{left:0}.ds-dim__tick--right{right:0}.ds-dim__label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;background:var(--color-vellum,#ECEBE6);padding:0 12px;color:var(--color-graphite-soft,#5A605B)}@keyframes ds-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}"
+    },
+    {
+      "name": "Detail Callout",
+      "kind": "custom",
+      "description": "A 4:5 grayscale plate in a Vellum Deep mat, connected to its label by a leader line and revision dot.",
+      "html": "<figure class=\"ds-callout\"><div class=\"ds-callout__leader\"><span class=\"ds-callout__label\">DETAIL A — PORTRAIT</span><span class=\"ds-callout__rule\"></span><span class=\"ds-callout__dot\"></span></div><div class=\"ds-callout__drop\"></div><div class=\"ds-callout__mat\"><div class=\"ds-callout__plate\"></div></div><figcaption class=\"ds-callout__caption\">TAKEN 2026 / JAKARTA</figcaption></figure>",
+      "css": ".ds-callout{margin:0;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-graphite-soft,#5A605B)}.ds-callout__leader{display:flex;align-items:center;justify-content:flex-end;gap:12px}.ds-callout__rule{height:1px;width:32px;background:var(--color-graphite,#191C1B)}.ds-callout__dot{height:6px;width:6px;background:var(--color-revision,#B33A24)}.ds-callout__drop{margin-left:auto;height:16px;width:1px;background:var(--color-graphite,#191C1B)}.ds-callout__mat{border:1px solid color-mix(in srgb,var(--color-graphite,#191C1B) 40%,transparent);background:var(--color-vellum-deep,#E3E2DB);padding:8px}.ds-callout__plate{aspect-ratio:4/5;background:linear-gradient(180deg,#8b8f8a,#2a2d2b);filter:grayscale(1)}.ds-callout__caption{padding-top:8px}"
+    },
+    {
+      "name": "Revision Stamp",
+      "kind": "custom",
+      "refersTo": "revision-stamp",
+      "description": "A rotated oxide-red stamp used once per title block.",
+      "html": "<span class=\"ds-revision-stamp\">REV A</span>",
+      "css": ".ds-revision-stamp{display:inline-block;border:1px solid var(--color-revision,#B33A24);color:var(--color-revision,#B33A24);background:var(--color-vellum,#ECEBE6);padding:2px 6px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg)}"
+    },
+    {
+      "name": "Contact Links",
+      "kind": "custom",
+      "description": "Footer links to the confirmed GitHub profile and email, with an authored external arrow and underline cue.",
+      "html": "<div class=\"ds-contact\"><a class=\"ds-contact__link\" href=\"https://github.com/Mettyoutan\" target=\"_blank\" rel=\"noreferrer\">GITHUB <svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 7 7 3M4 3h3v3\" stroke=\"currentColor\" stroke-width=\"1\"/></svg></a><a class=\"ds-contact__link ds-contact__email\" href=\"mailto:metiu.tan@gmail.com\">metiu.tan@gmail.com</a></div>",
+      "css": ".ds-contact{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-family:'Martian Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}.ds-contact__link{color:var(--color-graphite-soft,#5A605B);text-decoration:none;transition:color .2s}.ds-contact__link:hover,.ds-contact__link:focus-visible{color:var(--color-graphite,#191C1B)}.ds-contact__email{text-transform:none;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--color-graphite-soft,#5A605B) 40%,transparent);text-underline-offset:4px}.ds-contact__email:hover,.ds-contact__email:focus-visible{text-decoration-color:var(--color-revision,#B33A24)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Issued Drawing",
+    "overview": "The portfolio is a set of issued technical drawings. A sheet frame, a title block, dimension lines, leader-line labels, and revision stamps carry the page before any copy does. The world is drafting vellum and graphite, not a blueprint costume: no cyan ground, no glowing scanlines, no terminal chrome. Every mark is a measurement or a revision, so decoration and information are the same material. The page is read as a document, not watched as a landing page. Each sheet fills one small viewport, the fixed sheet index marks the current sheet, and proximity snap lets a visitor settle on a sheet without hijacking the scroll.",
+    "keyCharacteristics": [
+      "A 12-column construction grid drawn on vellum, visible behind the composition.",
+      "One square, unframed sheet per section, separated by a 1px rule, never a card.",
+      "Display type at poster scale; labels at instrument scale.",
+      "Flat surfaces and 1px rules instead of shadows, radii, or glass.",
+      "Meaningful motion only: a dimension line draws once, the title settles, snap is proximity."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Rule",
+        "body": "Oxide red is a revision mark. It appears as a stamp, a mark, a focus ring, or one heading accent — never as a section background except the future Contact sheet, and never as body text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Vellum Ground Rule",
+        "body": "The ground is drafting vellum, a neutral paper with a faint warm cast. Do not drift to cream, bone, or warm beige; the value is the point.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measurement Monopoly Rule",
+        "body": "Martian Mono is for measurement, metadata, sheet numbers, and captions. It never sets body copy, a headline, or a decorative label.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tracking Floor Rule",
+        "body": "Display tracking stops at -0.04em. Tighter is a different typeface, not a refinement.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Declare elevation once, with a 1px border. No soft shadow, no glass, no card radius.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set every section as a full-viewport sheet with a 1px frame and a 12-column construction grid; the grid is a measuring tool, not decoration.",
+      "Do route color, type, spacing, and rules through the CSS tokens in src/app/globals.css; no raw hex in components.",
+      "Do use Martian Mono only for measurements, metadata, sheet numbers, and captions.",
+      "Do give every image a stable aspect ratio and descriptive alt text; the portrait is 4:5, projects 16:10, certificates 4:3.",
+      "Do keep the active sheet marked in highlighter and the revision marks in oxide red.",
+      "Do preserve the 390px and 1440px compositions; the hero and About are exactly one viewport at 390x844 and 1440x900."
+    ],
+    "donts": [
+      "Don't use shadows, glass, gradient text, rounded cards, or soft grey cards; the system is flat and square.",
+      "Don't use oxide red for body copy, large background fields, or decorative accents.",
+      "Don't use Martian Mono for paragraphs, headlines, or technical flavor.",
+      "Don't add an eyebrow or kicker above a heading; the heading carries its own weight.",
+      "Don't use snap on mobile, mandatory snap, or scroll hijacking; proximity is the only mode.",
+      "Don't ship placeholder project, experience, or certification claims; the current placeholders are marked for replacement before launch."
+    ]
+  }
+}
