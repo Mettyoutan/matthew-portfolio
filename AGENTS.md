@@ -48,8 +48,8 @@ Load skills in this order:
 Precedence: the spec (GitHub issue #2) and `docs/adr/0002-warm-studio-hero.md`
 win over any skill's generic default. The brief pins Warm studio, the 1240px
 shell, the palette, the type scale, and the no-entrance-motion rule; skills
-inform execution, not direction. Issue #1 still owns the content scope and
-non-visual requirements.
+inform execution, not direction. The content scope and non-visual requirements
+live in `PRODUCT.md`.
 
 Before calling UI work done:
 

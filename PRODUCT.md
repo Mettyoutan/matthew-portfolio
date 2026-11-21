@@ -10,8 +10,8 @@ web
 
 Next.js 16 with the App Router, TypeScript in strict mode, and Tailwind CSS v4
 configured CSS-first. Static rendering, deployed to Vercel. The visual direction
-was replaced in GitHub issue #2; the content scope and non-visual requirements
-of issue #1 still apply.
+was replaced in GitHub issue #2. The content scope and non-visual requirements
+live in this brief.
 
 ## Users
 
@@ -93,8 +93,8 @@ administrator controls the DNS record for the subdomain.
 - `assets/my-profile-picture.jpeg` — final portrait.
 - GitHub issue #2 — the product spec for the Warm studio hero and documentation
   pass.
-- GitHub issue #1 — the original content scope, accessibility requirements,
-  performance budget, and remaining-section requirements.
+- This brief — content scope, accessibility requirements, performance budget,
+  and remaining-section requirements.
 - `docs/adr/0002-warm-studio-hero.md` — the visual-world replacement decision.
 - Absent and not to be fabricated: real project case studies, employment
   history, certifications, CV file, LinkedIn and Instagram URLs, testimonials,
