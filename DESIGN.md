@@ -1,254 +1,344 @@
 ---
 name: Matthew Tan — Portfolio
-description: A portfolio drawn as a set of issued technical drawings.
+description: A warm, type-led studio introduction for a designer and full-stack developer.
 colors:
-  vellum: "#ECEBE6"
-  vellum-deep: "#E3E2DB"
-  graphite: "#191C1B"
-  graphite-soft: "#5A605B"
-  revision: "#B33A24"
-  highlight: "#E7C84B"
-  rule: "rgb(25 28 27 / 0.22)"
-  rule-soft: "rgb(25 28 27 / 0.11)"
+  paper: "#F3F5EF"
+  ink: "#151810"
+  muted: "#4F5549"
+  lime: "#C7F04A"
+  lime-strong: "#B8E33B"
+  lilac: "#A88BFF"
+  blue: "#3B5BFF"
+  surface: "#E6E9DD"
 typography:
   display:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(4.2rem, 13.4vw, 11.5rem)"
-    fontWeight: 800
-    lineHeight: 0.82
-    letterSpacing: "-0.04em"
-  headline:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.8rem, 6.4vw, 6rem)"
-    fontWeight: 800
-    lineHeight: 0.9
-    letterSpacing: "-0.04em"
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(3rem, 7.2vw, 5.8rem)"
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: "-0.035em"
   body:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
+    fontFamily: "Onest, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.65
     letterSpacing: "0em"
-  label:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontSize: "0.625rem"
+  body-large:
+    fontFamily: "Onest, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.65
+    letterSpacing: "0em"
+  metadata:
+    fontFamily: "Onest, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.4
-    letterSpacing: "0.14em"
+    letterSpacing: "0em"
+  ui:
+    fontFamily: "Onest, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: "0em"
+  wordmark:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "19px"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+  wordmark-small:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.02em"
 rounded:
-  none: "0px"
+  portrait: "16px"
+  pill: "9999px"
 spacing:
-  xs: "0.625rem"
-  sm: "0.75rem"
-  md: "1rem"
-  lg: "1.5rem"
-  xl: "2rem"
-  xxl: "2.5rem"
-  section: "4rem"
+  gutter-mobile: "1.5rem"
+  gutter-desktop: "1.75rem"
+  hero-top-mobile: "2rem"
+  hero-top-tablet: "3rem"
+  hero-top-desktop: "3.5rem"
+  footer-top: "3.5rem"
+  gap-text: "1.75rem"
+  gap-actions: "2rem"
+  hero-gap-mobile: "4rem"
+  hero-gap-tablet: "5rem"
+  hero-gap-desktop: "2.5rem"
 components:
-  sheet:
-    backgroundColor: "{colors.vellum}"
-    textColor: "{colors.graphite}"
-    rounded: "{rounded.none}"
-    padding: "0.75rem 1.25rem 1.25rem"
-  title-block:
-    backgroundColor: "{colors.vellum}"
-    textColor: "{colors.graphite}"
-    rounded: "{rounded.none}"
-    padding: "0.5rem 0.75rem"
-  mono-label:
-    textColor: "{colors.graphite-soft}"
-    typography: "{typography.label}"
-  revision-stamp:
-    backgroundColor: "{colors.vellum}"
-    textColor: "{colors.revision}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0.125rem 0.375rem"
+  shell:
+    maxWidth: "1240px"
+    padding: "0 1.5rem, 0 1.75rem from 1024px"
+  site-header:
+    padding: "1.5rem 0, 2rem 0 from 1024px"
+  wordmark:
+    textColor: "{colors.ink}"
+    typography: "{typography.wordmark}"
+  availability-badge:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    border: "1px solid rgb(21 24 16 / 0.20)"
+    rounded: "{rounded.pill}"
+    padding: "0.5rem 1rem"
+  primary-action:
+    backgroundColor: "{colors.lime}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0.875rem 1.5rem"
+  primary-action-hover:
+    backgroundColor: "{colors.lime-strong}"
+  secondary-action:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    border: "1px solid rgb(21 24 16 / 0.25)"
+    rounded: "{rounded.pill}"
+    padding: "0.875rem 1.5rem"
+  portrait:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.portrait}"
+    aspectRatio: "4 / 5"
+  footer:
+    textColor: "{colors.muted}"
+    borderTop: "1px solid rgb(21 24 16 / 0.10)"
+    padding: "1.5rem 0"
 ---
 
 # Design System: Matthew Tan — Portfolio
 
 ## Overview
 
-**Creative North Star: "The Issued Drawing"**
+**Creative North Star: "Warm Studio"**
 
-The portfolio is a set of issued technical drawings. A sheet frame, a title block,
-dimension lines, leader-line labels, and revision stamps carry the page before any
-copy does. The world is drafting vellum and graphite, not a blueprint costume: no
-cyan ground, no glowing scanlines, no terminal chrome. Every mark is a measurement
-or a revision, so decoration and information are the same material.
+The portfolio opens like a small design studio: a warm sage paper ground, dark
+ink type, and one sharp lime accent. The hero is a type-led split composition,
+not a stack list or a card grid. A thesis headline carries the left side; a
+full-colour portrait holds the right, with a lime halo breaking its top-right
+edge. Three precise marks — a lime star, a lilac ring, and a blue plus — give the
+page energy without doodle clutter.
 
-The page is read as a document, not watched as a landing page. Each sheet fills one
-small viewport, the fixed sheet index marks the current sheet, and proximity snap
-lets a visitor settle on a sheet without hijacking the scroll. The portrait is a
-detail callout with a leader line; the facts sit in a title block; the footer carries
-issue date and contact links. Red is reserved for revision and annotation, yellow
-for the active sheet, and mono for measured things.
+The interface recedes. There are no sheets, index rails, construction grids,
+mono labels, sheet numbers, or revision marks. The page flows normally, with no
+entrance animation and no scroll snap. What the visitor remembers is the point of
+view, the portrait, and the fact that the same person can design the surface and
+build the system behind it.
 
 **Key Characteristics:**
-- A 12-column construction grid drawn on vellum, visible behind the composition.
-- One square, unframed sheet per section, separated by a 1px rule, never a card.
-- Display type at poster scale; labels at instrument scale.
-- Flat surfaces and 1px rules instead of shadows, radii, or glass.
-- Meaningful motion only: a dimension line draws once, the title settles, snap is proximity.
+- Sage paper ground, ink type, and lime used only as a fill or mark.
+- Bricolage Grotesque at display scale; Onest for body and UI.
+- A shared 1240px shell with generous gutters, not a full-bleed poster.
+- One photograph: a 4:5 full-colour portrait with a 16px radius.
+- Three authored geometric marks, all hidden from assistive technology.
+- Motion limited to hover and focus transitions.
 
 ## Colors
 
-A neutral drafting paper palette with one oxide-red revision mark and one highlighter.
+A warm neutral ground with one committed accent and two small chromatic marks.
 
 ### Primary
-- **Revision Oxide** (`#B33A24`): revision stamps, the hero period, the About
-  heading accent, focus rings, selection, and leader markers. It is darker than the
-  prototype's `#C2452D` so 10px labels still hold 4.5:1 on vellum (4.96:1).
+- **Studio Paper** (`#F3F5EF`): the page ground and every quiet surface.
+- **Studio Ink** (`#151810`): headlines, body emphasis, wordmark, focus rings.
+- **Lime** (`#C7F04A`): primary action fill, portrait halo, wordmark dot, star.
+  It is never body text.
 
-### Secondary
-- **Drafting Highlighter** (`#E7C84B`): the active sheet number only. It marks the
-  sheet a visitor is on; it never fills a section or colors body text.
+### Accent
+- **Lime Strong** (`#B8E33B`): primary action hover and the availability dot.
+- **Lilac** (`#A88BFF`): the ring at the portrait's bottom-left corner only.
+- **Blue** (`#3B5BFF`): the plus at the text block's bottom-right corner only.
 
 ### Neutral
-- **Drafting Vellum** (`#ECEBE6`): the ground of every sheet and the page itself.
-- **Vellum Deep** (`#E3E2DB`): recessed image mats and the scrollbar track.
-- **Graphite** (`#191C1B`): primary ink, rules, dimension lines, active index.
-- **Graphite Soft** (`#5A605B`): secondary copy, metadata, inactive index numbers
-  (5.4:1 on vellum). Never lighten it below AA.
-- **Rule** (`rgb(25 28 27 / 0.22)`): structural borders and header rules.
-- **Rule Soft** (`rgb(25 28 27 / 0.11)`): construction grid hairlines.
+- **Studio Muted** (`#4F5549`): supporting copy, navigation, footer metadata.
+- **Soft Surface** (`#E6E9DD`): the portrait's loading surface.
 
 ### Named Rules
-**The One Red Rule.** Oxide red is a revision mark. It appears as a stamp, a mark,
-a focus ring, or one heading accent — never as a section background except the
-future Contact sheet, and never as body text.
+**The Lime Fill Rule.** Lime is a fill and a mark colour. It never sets body
+text, a headline, or a link label on paper.
 
-**The Vellum Ground Rule.** The ground is drafting vellum, a neutral paper with a
-faint warm cast. Do not drift to cream, bone, or warm beige; the value is the point.
+**The Two-Mark Rule.** Lilac belongs to the ring; blue belongs to the plus. They
+never become section backgrounds, text colours, or extra decoration.
+
+**The Paper Ground Rule.** The ground is a faint sage paper, not cream, bone, or
+warm beige. The cool cast is what keeps the page from becoming a generic warm
+portfolio.
 
 ## Typography
 
-**Display Font:** Archivo (with ui-sans-serif, system-ui, sans-serif)
-**Body Font:** Archivo (same family)
-**Label/Mono Font:** Martian Mono (with ui-monospace, monospace)
+**Display Font:** Bricolage Grotesque (with ui-sans-serif, system-ui, sans-serif)
+**Body Font:** Onest (with ui-sans-serif, system-ui, sans-serif)
 
-**Character:** Archivo is a neutral grotesque that holds poster scale without
-becoming a fashion display face; its square bowls and tight apertures read as
-drafting lettering rather than editorial serif. Martian Mono is wider and more
-mechanical than a coding default, so it carries measurements and metadata without
-looking like a terminal costume.
+**Character:** Bricolage Grotesque has a compact, slightly irregular display
+voice that feels drawn rather than corporate. Onest is a calm, open workhorse
+that keeps a long supporting sentence readable at 17–18px. The pairing is
+type-led but not editorial: one voice carries the thesis, the other gets out of
+the way.
 
 ### Hierarchy
-- **Display** (800, `clamp(4.2rem, 13.4vw, 11.5rem)`, 0.82, -0.04em): the name on
-  the title sheet. It is the only element allowed at this scale.
-- **Headline** (800, `clamp(2.8rem, 6.4vw, 6rem)`, 0.9, -0.04em): sheet headings
-  such as "Evidence over adjectives."
-- **Body** (400, 0.875rem–1rem, 1.6): reading copy, capped near 46–58ch; secondary
-  copy uses Graphite Soft.
-- **Label** (400, 0.625rem, 0.14em, uppercase): title-block labels, sheet numbers,
-  dimension labels, captions, and contact metadata.
+- **Display** (700, `clamp(3rem, 7.2vw, 5.8rem)`, 0.95, -0.035em): the hero
+  headline only, capped near 13ch.
+- **Wordmark** (700, 19px, -0.02em): lowercase `matthew` plus a lime dot.
+- **Body** (400, 17px mobile / 18px desktop, 1.65): the supporting sentence,
+  capped near 47ch.
+- **UI** (500, 15px): navigation and calls to action.
+- **Metadata** (400, 13px): availability badge, footer location, links, and
+  copyright.
+- **Footer wordmark** (700, 16px, -0.02em): the smaller wordmark in the footer.
 
 ### Named Rules
-**The Measurement Monopoly Rule.** Martian Mono is for measurement, metadata, sheet
-numbers, and captions. It never sets body copy, a headline, or a decorative label.
+**The One Display Rule.** Bricolage Grotesque sets the hero headline and the
+wordmark. It never sets body copy, navigation, or footer metadata.
 
-**The Tracking Floor Rule.** Display tracking stops at -0.04em. Tighter is a
+**The Measure Rule.** The supporting sentence stays near 47ch. A longer measure
+turns the thesis into a paragraph.
+
+**The Tracking Floor Rule.** Display tracking stops at -0.035em. Tighter is a
 different typeface, not a refinement.
 
 ## Layout
 
-The page is a stack of full-viewport sheets. Each sheet is a 12-column grid with a
-1px frame, a header rule, and a footer rule. Desktop reserves a right gutter of 6rem
-for the fixed sheet index; content uses 9 columns on the left and 3 on the right for
-detail callouts and title blocks. The construction grid is a one-axis 12-column
-hairline grid, reduced to 4 columns below 861px. Sheet padding is 1.25rem on phones,
-2rem at sm, 2.5rem at lg.
+The page uses one shared shell: maximum width 1240px, 24px gutters on mobile,
+28px from 1024px up. The header, hero, and footer all align to it. At 1440px the
+portrait's right edge sits at 1312px, roughly 30px closer to the viewport than the
+1180px prototype shell.
 
-Proximity snap applies only at 861px and wider, and only when reduced motion is not
-requested; it is never mandatory and never runs on mobile. The sheet index observes
-the live sheets and highlights the active number in highlighter. Mobile replaces the
-fixed index with a 01/09 indicator in the sheet header. The hero and About are built;
-sheets 03–09 are listed but disabled until their content exists.
+The hero is a 12-column grid at 1024px and above: seven columns for the text
+block, five for the portrait, with a 2.5rem gap. On mobile it stacks in reading
+order: header, lime star, headline, supporting sentence, calls to action, then
+portrait. At 640px the hero uses 3rem top padding and a 5rem gap before the
+desktop 3.5rem/2.5rem rhythm. The star is 24px on mobile and 32px from 640px; the
+blue plus is desktop-only.
+
+The header is a two-column grid on mobile (wordmark, availability badge) and a
+three-column grid from 768px (wordmark, centred navigation, badge). The nav
+collapses on mobile; there is no hamburger and no hidden destination. The footer
+sits below a 1px ink/10 rule with the wordmark left and location, GitHub, email,
+and copyright right.
+
+No section uses snap, sticky rails, or forced viewport heights. The page scrolls
+naturally.
 
 ## Elevation & Depth
 
-There are no shadows. Depth comes from the sheet frame, 1px rules, the vellum-deep
-mat behind the portrait, z-order between construction lines and content, and the
-grayscale photographic plate. A shadow would read as a different world.
+There are no shadows. Depth comes from layering: the lime halo sits behind the
+portrait, the lilac ring overlaps its bottom-left corner, and the blue plus sits
+in the text block. A 1px rule separates the footer. The portrait has no border
+and no shadow, only a 16px radius and a soft surface while it loads.
 
-### Named Rules
-**The Flat Sheet Rule.** Declare elevation once, with a 1px border. No soft shadow,
-no glass, no card radius.
+**The Flat Paper Rule.** Elevation is not a material here. Use a 1px rule or a
+layer of colour; never a shadow, glass panel, or floating card.
 
 ## Shapes
 
-The system is square. Sheet frames, title blocks, image mats, and rules use 0px
-radius. The only curves are two 6px circles: the revision dot that terminates a
-leader line and the dot in the site's selection language. Pills are not used. The
-portrait is a 4:5 plate; project and certificate plates will be 16:10 and 4:3 when
-those sheets land.
+The system mixes two soft controls with precise geometry. Calls to action and the
+availability badge are pills. The portrait is a 4:5 plate with a 16px radius. The
+marks are a 32px four-point star, a 48px ring with a 6px lilac border, a 20px
+blue plus, and two small dots (wordmark and availability). There are no cards,
+no nested containers, and no decorative blobs.
 
 ## Components
 
-### Sheet
-- **Shape:** full viewport, 1px Graphite/30 border, 0px radius.
-- **Background:** Vellum; the construction grid sits above the ground at 0.11 alpha.
-- **Header:** mono metadata left, 01/09 highlighter indicator on mobile, location right.
-- **Footer:** 1px top rule, scroll/back link, contact links, issue note.
+### Shell
+- **Width:** 1240px maximum, centred.
+- **Gutters:** 24px mobile, 28px from 1024px up.
+- **Use:** header, main, and footer share it so the composition reads as one page.
 
-### Title Block
-- **Shape:** 1px Graphite/35 border, 0px radius, Vellum fill.
-- **Header:** "Title block" in mono, a rotated REV A stamp in Revision Oxide.
-- **Rows:** a fixed 4.5rem label column and a flexible value column, 1px separators.
-- **Content:** role, location, status, sheet on sheet 01; sheet, scale, issued on
-  sheet 02. Values are Archivo 12px; labels are Martian Mono 10px.
-- **Behavior:** the mobile role uses a short value so the phrase breaks at a hyphen,
-  not into four fragments.
+### Site Header
+- **Layout:** wordmark left, nav centred at 768px and up, availability badge
+  right.
+- **Mobile:** wordmark and badge only; navigation is omitted rather than hidden
+  behind a menu.
+- **Links:** Work opens GitHub in a new tab; Contact opens email. Neither label
+  carries a decorative arrow.
 
-### Sheet Index
-- **Style:** fixed right rail on desktop; mono numbers with a 1px tick.
-- **Default:** Graphite Soft (5.4:1); future sheets are listed but disabled.
-- **Active:** Graphite on a highlighter chip, tick 9 units wide.
-- **Hover / Focus:** the sheet label expands from zero width; focus-visible matches.
+### Wordmark
+- **Style:** lowercase `matthew`, Bricolage 19px, 700, with a 8px lime dot in
+  the header and a 6px dot in the footer.
+- **Accessible name:** "Matthew Tan, home"; the full name stays in metadata and
+  the portrait's alt text.
+- **Use:** header and footer.
 
-### Dimension Line
-- **Style:** 1px Graphite/70 line with two 11px end ticks and a centered label on a
-  Vellum patch.
-- **Motion:** the line span draws from the left over 900ms with `--ease-draft`;
-  ticks and label are siblings and stay static.
+### Availability Badge
+- **Style:** 1px ink/20 border, pill, 13px medium, lime-strong dot with a 1px
+  ink/25 edge.
+- **Behavior:** non-interactive status, never a link or button.
+- **Copy:** "Open to internships" until Matthew changes it.
 
-### Detail Callout
-- **Style:** 1px Graphite/40 frame around a Vellum Deep mat with a 4:5 grayscale
-  plate; a leader line and revision dot connect the label to the frame.
-- **Caption:** mono, Graphite Soft, always present; mobile uses a short label.
+### Hero
+- **Text block:** lime star, headline, supporting sentence, primary and secondary
+  actions, blue plus at the bottom-right on desktop.
+- **Portrait:** 4:5, full colour, 16px radius, priority-loaded, explicit intrinsic
+  dimensions. A lime halo sits behind the top-right; a lilac ring overlaps the
+  bottom-left.
+- **Mobile:** the star moves above the headline; the halo and ring stay; the plus
+  is hidden.
 
-### Revision Stamp
-- **Style:** 1px Revision Oxide border, 0px radius, 10px mono, rotated -2 degrees.
-- **Use:** one per title block; it is a mark, not a button.
+### Primary Action
+- **Style:** lime pill, ink label, 15px semibold, 0.875rem by 1.5rem padding.
+- **Hover:** lime-strong fill.
+- **Focus:** 2px ink outline at 3px offset.
 
-### Contact Links
-- **Style:** mono 10px, Graphite Soft, GitHub with a 10px authored external arrow,
-  email lowercase with a 1px underline at 4px offset.
-- **Hover / Focus:** ink darkens; the email underline turns Revision Oxide; focus ring
-  is 2px Revision Oxide at 3px offset.
+### Secondary Action
+- **Style:** transparent pill with a 1px ink/25 border.
+- **Hover:** border darkens to ink.
+- **Use:** email contact.
+
+### Portrait
+- **Aspect:** 4:5, `object-cover`, maximum 380px on mobile, five columns on
+  desktop.
+- **Treatment:** full colour, no filter, no border, no shadow.
+- **Loading:** priority, explicit width and height, soft surface behind.
+
+### Footer
+- **Layout:** wordmark left; location, GitHub, email, copyright right.
+- **Style:** 1px ink/10 top rule, 13px muted metadata, no mono labels.
+- **Behavior:** email is a mailto link; GitHub opens in a new tab.
+
+### Marks
+- **Star:** 24px mobile / 32px desktop, lime, four points.
+- **Ring:** 48px, 6px lilac border, bottom-left of the portrait.
+- **Plus:** 20px, blue, desktop only, bottom-right of the text block.
+- **Accessibility:** every mark is `aria-hidden` and purely decorative.
+
+## Motion
+
+There is no entrance animation. Hover and focus transitions are the only motion:
+the primary action deepens to lime-strong, the secondary border darkens, links
+move from muted to ink, and the wordmark softens slightly. All transitions are
+short and disabled under `prefers-reduced-motion`.
+
+No marquee, parallax, scroll snap, scroll hijacking, custom cursor, grain, or
+page-load choreography.
+
+## Assets
+
+- `public/portrait.jpg` — the final portrait supplied by Matthew, copied from
+  `assets/my-profile-picture.jpeg`. Source 672×1536; displayed as a 4:5 crop.
+  Do not generate a replacement or alter his likeness.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set every section as a full-viewport sheet with a 1px frame and a 12-column
-  construction grid; the grid is a measuring tool, not decoration.
-- **Do** route color, type, spacing, and rules through the CSS tokens in
-  `src/app/globals.css`; no raw hex in components.
-- **Do** use Martian Mono only for measurements, metadata, sheet numbers, and captions.
-- **Do** give every image a stable aspect ratio and descriptive alt text; the portrait
-  is 4:5, projects 16:10, certificates 4:3.
-- **Do** keep the active sheet marked in highlighter and the revision marks in oxide red.
-- **Do** preserve the 390px and 1440px compositions; the hero and About are exactly
-  one viewport at 390x844 and 1440x900.
+- **Do** route colour, type, and spacing through the tokens in
+  `src/app/globals.css` or Tailwind's spacing scale; no raw hex in components.
+  Type sizes use `--text-*`, tracking uses `--tracking-*`, and measures use
+  `--container-*`.
+- **Do** keep one full-colour portrait and one 4:5 ratio.
+- **Do** keep every mark decorative and out of the reading order.
+- **Do** use the same shell for header, hero, and footer.
+- **Do** keep the supporting sentence near 47ch and the headline near 13ch.
+- **Do** keep a 2px ink focus ring on every interactive control. The shipped
+  hero has no ink surface, so the paper-on-ink variant is not exercised.
+- **Do** preserve the 390px and 1440px compositions with no horizontal overflow.
 
 ### Don't:
-- **Don't** use shadows, glass, gradient text, rounded cards, or soft grey cards; the
-  system is flat and square.
-- **Don't** use oxide red for body copy, large background fields, or decorative accents.
-- **Don't** use Martian Mono for paragraphs, headlines, or "technical" flavor.
-- **Don't** add an eyebrow or kicker above a heading; the heading carries its own weight.
-- **Don't** use snap on mobile, mandatory snap, or scroll hijacking; proximity is the only mode.
-- **Don't** ship placeholder project, experience, or certification claims; the current
-  placeholders are marked for replacement before launch.
+- **Don't** bring back sheets, construction grids, sheet numbers, mono labels,
+  revision stamps, or proximity snap.
+- **Don't** use lime for text on paper.
+- **Don't** spread lilac or blue beyond the ring and plus.
+- **Don't** add a stack list, BINUS badge, CS sticker, or student label to the
+  hero. BINUS appears once, in the supporting sentence.
+- **Don't** add cards, shadows, glass, gradient text, or decorative arrows.
+- **Don't** add entrance animation or scroll choreography.
+- **Don't** ship placeholder projects, experience, certifications, metrics, or
+  testimonials.

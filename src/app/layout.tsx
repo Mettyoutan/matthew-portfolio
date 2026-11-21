@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import { Archivo, Martian_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Onest } from "next/font/google";
 import { meta } from "@/content/site";
 import "./globals.css";
 
-const archivo = Archivo({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-const martianMono = Martian_Mono({
+const onest = Onest({
   subsets: ["latin"],
-  variable: "--font-martian",
+  variable: "--font-onest",
   display: "swap",
-  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
     title: meta.title,
     description: meta.description,
     url: "/",
-    siteName: meta.title,
+    siteName: meta.siteName,
     locale: "en_US",
     type: "website",
   },
@@ -44,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${martianMono.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${onest.variable}`}>
       <body>{children}</body>
     </html>
   );

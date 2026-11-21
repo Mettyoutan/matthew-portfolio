@@ -1,6 +1,6 @@
 # Poster layout, bukan rail kiri
 
-Status: accepted
+Status: superseded by [ADR-0002](0002-warm-studio-hero.md)
 
 Portfolio memakai poster layout: sembilan Section, masing-masing minimal satu
 viewport, dengan grid 12 kolom, nomor besar, dan tipografi display. Alternatif

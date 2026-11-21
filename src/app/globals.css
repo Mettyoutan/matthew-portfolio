@@ -1,19 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  --color-vellum: #ecebe6;
-  --color-vellum-deep: #e3e2db;
-  --color-graphite: #191c1b;
-  --color-graphite-soft: #5a605b;
-  --color-revision: #b33a24;
-  --color-highlight: #e7c84b;
-  --color-rule: rgb(25 28 27 / 0.22);
-  --color-rule-soft: rgb(25 28 27 / 0.11);
+  --color-paper: #f3f5ef;
+  --color-ink: #151810;
+  --color-muted: #4f5549;
+  --color-lime: #c7f04a;
+  --color-lime-strong: #b8e33b;
+  --color-lilac: #a88bff;
+  --color-blue: #3b5bff;
+  --color-surface: #e6e9dd;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-martian), ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 
-  --ease-draft: cubic-bezier(0.16, 1, 0.3, 1);
+  --text-display: clamp(3rem, 7.2vw, 5.8rem);
+  --text-display--line-height: 0.95;
+  --text-body: 17px;
+  --text-body--line-height: 1.65;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.65;
+  --text-ui: 15px;
+  --text-ui--line-height: 1.4;
+  --text-meta: 13px;
+  --text-meta--line-height: 1.4;
+  --text-wordmark: 19px;
+  --text-wordmark--line-height: 1;
+  --text-wordmark-sm: 16px;
+  --text-wordmark-sm--line-height: 1;
+
+  --tracking-display: -0.035em;
+  --tracking-wordmark: -0.02em;
+
+  --container-display: 13ch;
+  --container-copy: 48ch;
+  --container-portrait: 380px;
 }
 
 @layer base {
@@ -22,20 +42,21 @@
   }
 
   body {
-    background-color: var(--color-vellum);
-    color: var(--color-graphite);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
+    caret-color: var(--color-ink);
   }
 
   ::selection {
-    background-color: var(--color-revision);
-    color: var(--color-vellum);
+    background-color: var(--color-lime);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-revision);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
 
@@ -44,7 +65,7 @@
   }
 
   * {
-    scrollbar-color: var(--color-graphite-soft) var(--color-vellum-deep);
+    scrollbar-color: var(--color-muted) var(--color-paper);
     scrollbar-width: thin;
   }
 
@@ -53,78 +74,44 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--color-vellum-deep);
+    background: var(--color-paper);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--color-graphite-soft);
-    border: 2px solid var(--color-vellum-deep);
+    background: var(--color-muted);
+    border: 2px solid var(--color-paper);
   }
 }
 
 @layer components {
-  .mono-label {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    line-height: 1.4;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1240px;
+    padding-inline: 1.5rem;
   }
 
-  .construction-grid {
-    background-image: linear-gradient(
-      to right,
-      var(--color-rule-soft) 1px,
-      transparent 1px
-    );
-    background-size: calc(100% / 4) 100%;
-  }
-
-  @media (min-width: 861px) {
-    .construction-grid {
-      background-size: calc(100% / 12) 100%;
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 1.75rem;
     }
   }
 }
 
-@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+@utility border-mark {
+  border-width: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-snap-type: y proximity;
+    scroll-behavior: auto;
   }
 
-  .sheet {
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes draw-x {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-
-  @keyframes settle {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .draw-x {
-    transform-origin: left center;
-    animation: draw-x 900ms var(--ease-draft) both;
-  }
-
-  .settle {
-    animation: settle 800ms var(--ease-draft) both;
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

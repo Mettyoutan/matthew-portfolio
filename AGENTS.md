@@ -45,10 +45,11 @@ Load skills in this order:
    CSS-first `@theme` config. Every colour, type, and spacing value comes
    from a token; no raw hex values in components.
 
-Precedence: the spec (GitHub issue #1) and `docs/adr/0001-poster-layout.md`
-win over any skill's generic default. The brief pins the poster layout,
-section numbering, colour rhythm, and motion budget; skills inform execution,
-not direction.
+Precedence: the spec (GitHub issue #2) and `docs/adr/0002-warm-studio-hero.md`
+win over any skill's generic default. The brief pins Warm studio, the 1240px
+shell, the palette, the type scale, and the no-entrance-motion rule; skills
+inform execution, not direction. Issue #1 still owns the content scope and
+non-visual requirements.
 
 Before calling UI work done:
 

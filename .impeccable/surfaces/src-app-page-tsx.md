@@ -5,79 +5,92 @@ primary_target: "src/app/page.tsx"
 related_targets: []
 ---
 
-# Surface brief — Hero specimen + design system
+# Surface brief — Warm studio hero
 
 ## Scope and mode
 
-Web, Experience mode. Pass 1 covers the design system and the Hero section only:
-tokens, type scale, core components (title block, sheet border, index, fact rows,
-links, buttons), and the Hero. The remaining eight sections follow in pass 2.
+Web, Experience mode. This pass replaces the Issued Drawing hero with the Warm
+studio hero and a quiet contact footer. The header, hero, and footer are the only
+surfaces; About and the remaining sections follow in later passes. The old
+drawing components, sheet metadata, design specimen route, and temporary
+prototype route are removed.
 
 ## Audience and job
 
-Primary: recruiters and hiring managers screening from a CV or GitHub profile,
-usually on a phone, deciding in minutes whether Matthew is worth an interview.
-Secondary: collaborators checking what he has built. Matthew maintains the site
-by editing one typed content module.
+Primary: collaborators, clients, peers, and recruiters who need to understand
+Matthew's range quickly. Secondary: recruiters screening from a CV or GitHub
+profile, usually on a phone. Matthew maintains the site by editing one typed
+content module.
 
-Job of this surface: make technical credibility visible in the first viewport and
-make exploration feel ordered rather than endless.
+Job of this surface: show that Matthew designs and builds web and mobile apps,
+from first sketch to production, and make the next step obvious without relying
+on project screenshots or fabricated proof.
 
 ## Action and proof
 
-Action: scan the hero, then jump to Projects or Contact. Proof on hand: portrait,
-course and stack facts, GitHub activity, project write-ups once supplied. The
-site must not fabricate employers, metrics, or testimonials. Placeholder content
-is marked as such in the content module.
+Action: read the thesis, recognise the design-plus-engineering range, then open
+GitHub or email. Proof on hand: the portrait, the working GitHub profile, and the
+email address. No project screenshots, testimonials, client logos, metrics, or
+employer names are invented.
 
 ## Constraints
 
-- Snap: proximity on desktop only, never mandatory, disabled on mobile and under
-  reduced motion. This is the one trait the user pinned from variant C.
-- Static rendering, no backend. Content is readable without JavaScript except
-  snap and the reveal.
-- Performance: LCP under 2.5s, CLS under 0.1, small client payload.
-- Accessibility: one h1, skip link, visible focus, AA contrast, reduced motion,
-  no horizontal scroll at 390px or 200% zoom.
-- Section numbering 01–09 is required by the spec and doubles as the sheet index.
+- No entrance animation; hover and focus transitions only, disabled under
+  reduced motion.
+- Static rendering, no backend, no client components, no new dependencies.
+- Performance: LCP under 2.5s, CLS under 0.1, priority portrait with explicit
+  dimensions.
+- Accessibility: one h1, skip link, labelled navigation, visible focus, AA
+  contrast, descriptive portrait alt, decorative marks hidden from assistive
+  technology, no horizontal overflow at 390px or 200 percent zoom.
+- Lime is a fill and mark colour only; it never sets body text.
+- All copy lives in `src/content/site.ts`; components contain no copy.
 
 ## Chosen direction and memorable moment
 
-Issued Drawing. The page is a set of technical drawings: sheet border, title
-block, dimension lines, leader-line labels, revision marks. Memorable moment:
-hovering a project extends a leader line to a detail callout, as if the drawing
-were being annotated; the sheet index marks the current sheet.
+Warm studio. A warm sage paper ground, dark ink, and a lime accent carry a
+type-led split hero: a thesis headline at left, a full-colour portrait at right,
+and three precise geometric marks — a lime star, a lilac ring, and a blue plus.
+The memorable moment is the portrait held slightly wider than the old shell with
+the lime halo breaking its top-right edge, framed by a hand-set typographic
+composition rather than cards or chrome.
 
 ## Unresolved decisions
 
-Real projects, experience, certification, CV file, LinkedIn and Instagram URLs.
-Placeholder data ships clearly marked and must be replaced before launch.
+About is deferred but confirmed for the next pass; its copy stays in the content
+module. Real projects, experience entries, certification, CV file, LinkedIn, and
+Instagram remain unresolved. The portrait is the existing final asset; if it
+reads too dark in review, ask Matthew for a brighter crop rather than altering
+his likeness.
 
 ## Direction contract
 
-**THESIS:** The portfolio is a set of issued drawings: every claim is
-dimensioned, labeled, and revision-marked. It refuses the dark-neon terminal
-portfolio and the cream editorial portfolio.
+**THESIS:** A warm, type-led studio introduction that proves design sensibility
+and full-stack range in one viewport. It refuses the cold technical-drawing
+portfolio, the stack-list hero, and the student badge.
 
-**OWN-WORLD:** Drafting vellum #ECEBE6, graphite #191C1B, oxide red #C2452D,
-highlighter #E7C84B. 1px rules, dimension lines with arrow ticks, leader lines,
-title blocks, sheet borders, a 12-column construction grid. Archivo sets display
-and body; Martian Mono carries measurements, metadata, and sheet numbers.
-Recognizable with all content removed.
+**OWN-WORLD:** Sage paper #F3F5EF, ink #151810, muted #4F5549, lime #C7F04A,
+lime-strong #B8E33B, lilac #A88BFF, blue #3B5BFF, soft surface #E6E9DD.
+Bricolage Grotesque at display scale; Onest for body and UI. Pills, a lowercase
+wordmark with a lime dot, a 16px portrait radius, and three authored geometric
+marks. Recognisable with all content removed.
 
-**STORY:** The visitor reads a precise, maintained record of an engineer who
-ships and documents systems. They understand the role and focus, trust the
-evidence, then move to Projects or Contact.
+**STORY:** The visitor understands that Matthew designs and builds web and mobile
+apps in Jakarta, is currently studying Computer Science at BINUS, and can take a
+product from first sketch to production. They trust the range, then open GitHub
+or email.
 
-**FIRST VIEWPORT:** A full-viewport sheet with a 1px border and a 12-column
-construction grid. The name is the drawing title at left, set at display scale.
-The portrait sits at right as a detail callout with a leader line and label. A
-title block at bottom right carries role, location, status, and sheet 01/09. A
-dimension line spans the title above it. The fixed sheet index runs down the
-right edge.
+**FIRST VIEWPORT:** A 1240px shell with 24px mobile and 28px desktop gutters.
+Header: lowercase matthew wordmark with a lime dot left, Work and Contact centre
+at desktop, availability badge right. Hero: 12-column grid with a 7/5 split;
+headline and supporting sentence at left, two pill calls to action, a blue plus
+at the text block's bottom-right; a 4:5 full-colour portrait at right with a
+lime halo behind its top-right corner and a lilac ring at its bottom-left. Mobile
+stacks in reading order: header, star, headline, body, calls to action, portrait.
+Footer: a 1px top rule, wordmark, Jakarta, GitHub, email, and copyright.
 
-**FORM:** Engineering drawing with title block; position 4 of 7 in the grounded
-list; seed:6f2f105e6b0c9cf2.
+**FORM:** Margin-notes hero, prototype A approved by the brief; seed: none
+(unavailable).
 
 **FINISH:** unreviewed and undocumented is unfinished; this build ends with the
 finish review, the verdict, DESIGN.md, and every shipping raster carrying its
