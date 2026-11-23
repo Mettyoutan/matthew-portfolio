@@ -1,6 +1,6 @@
 # Warm studio, bukan issued drawing
 
-Status: accepted
+Status: superseded by [ADR-0003](0003-open-sky.md)
 
 Menggantikan [ADR-0001](0001-poster-layout.md).
 

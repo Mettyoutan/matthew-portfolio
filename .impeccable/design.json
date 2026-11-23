@@ -1,82 +1,114 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-21T00:00:00.000Z",
-  "title": "Design System: Matthew Tan — Portfolio",
+  "generatedAt": "2026-11-23T00:00:00.000Z",
+  "title": "Design System: Matthew Tan — Portfolio (Open Sky)",
   "extensions": {
     "colorMeta": {
       "paper": {
         "role": "neutral",
-        "displayName": "Studio Paper",
-        "canonical": "#F3F5EF",
-        "tonalRamp": ["#20231F", "#3A3D38", "#565A54", "#72766F", "#8F948C", "#ACB1A8", "#CFD3CA", "#F3F5EF"]
+        "displayName": "Warm Paper",
+        "canonical": "#F4E9D6",
+        "tonalRamp": ["#2A241C", "#4A4033", "#6E5F4A", "#93806A", "#B39B7E", "#CFB897", "#E2D0B4", "#F4E9D6"]
       },
       "ink": {
         "role": "primary",
-        "displayName": "Studio Ink",
-        "canonical": "#151810",
-        "tonalRamp": ["#050604", "#151810", "#2A2D25", "#42453C", "#5B5F55", "#757A6F", "#90968B", "#ADB3A8"]
+        "displayName": "Field Ink",
+        "canonical": "#221E18",
+        "tonalRamp": ["#0D0C0A", "#221E18", "#3A342B", "#554D40", "#716656", "#8F836F", "#B0A48D", "#D4C8B2"]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Studio Muted",
-        "canonical": "#4F5549",
-        "tonalRamp": ["#161812", "#262A22", "#373C31", "#4F5549", "#676E60", "#808877", "#9BA28F", "#B7BDA8"]
+        "displayName": "Dry Grass",
+        "canonical": "#6B5F4E",
+        "tonalRamp": ["#221D17", "#3A332A", "#544A3D", "#6B5F4E", "#857761", "#A0937B", "#BFB29A", "#DED3BE"]
       },
-      "lime": {
-        "role": "primary",
-        "displayName": "Lime",
-        "canonical": "#C7F04A",
-        "tonalRamp": ["#3F4F0C", "#5C7213", "#7A9619", "#98BB20", "#C7F04A", "#D5F573", "#E2F89B", "#F1FCC9"]
+      "ochre": {
+        "role": "accent",
+        "displayName": "Sun Ochre",
+        "canonical": "#C9A25E",
+        "tonalRamp": ["#3F2A0D", "#664714", "#8E6720", "#B58434", "#C9A25E", "#D8B87D", "#E6CFA2", "#F4E5C7"]
       },
-      "lime-strong": {
-        "role": "primary",
-        "displayName": "Lime Strong",
-        "canonical": "#B8E33B",
-        "tonalRamp": ["#3A4A0A", "#546C10", "#6E8F16", "#88B11C", "#B8E33B", "#C9EA66", "#DAF191", "#EDF9C4"]
-      },
-      "lilac": {
+      "olive": {
         "role": "secondary",
-        "displayName": "Lilac",
-        "canonical": "#A88BFF",
-        "tonalRamp": ["#2D1A66", "#462C96", "#5F3FC2", "#805FEA", "#A88BFF", "#BCA6FF", "#D0C0FF", "#E6DCFF"]
+        "displayName": "Olive",
+        "canonical": "#7E7A52",
+        "tonalRamp": ["#24220F", "#3C3820", "#56512F", "#6B663F", "#7E7A52", "#99956F", "#B7B395", "#D6D2B9"]
       },
-      "blue": {
-        "role": "secondary",
-        "displayName": "Blue",
-        "canonical": "#3B5BFF",
-        "tonalRamp": ["#0C1A66", "#162C99", "#2140CC", "#2C50F2", "#3B5BFF", "#6B84FF", "#93A5FF", "#C4CEFF"]
+      "dusk": {
+        "role": "primary",
+        "displayName": "Dusk",
+        "canonical": "#1E3A47",
+        "tonalRamp": ["#08131A", "#102530", "#173340", "#1E3A47", "#2C5363", "#437082", "#6A94A4", "#A5C3CC"]
       },
-      "surface": {
+      "dusk-muted": {
         "role": "neutral",
-        "displayName": "Soft Surface",
-        "canonical": "#E6E9DD",
-        "tonalRamp": ["#23251F", "#3C3F36", "#575B50", "#73786B", "#909687", "#AEB4A5", "#C9CEC1", "#E6E9DD"]
+        "displayName": "Dusk Muted",
+        "canonical": "#C7B9A3",
+        "tonalRamp": ["#3A2F22", "#5A4B38", "#7B6A51", "#9A8669", "#B3A184", "#C7B9A3", "#D9CEBA", "#ECE5D5"]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Rail Cream",
+        "canonical": "#EADCC4",
+        "tonalRamp": ["#3A2E1E", "#5C4A31", "#7D6644", "#9D8358", "#B9A078", "#CFB992", "#DFCEAC", "#EADCC4"]
+      },
+      "sky": {
+        "role": "primary",
+        "displayName": "Deep Sky",
+        "canonical": "#2F6278",
+        "tonalRamp": ["#0B1B21", "#16323D", "#214A58", "#2A5A6C", "#2F6278", "#4A8094", "#78A6B4", "#B6D2D8"]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#F7EFDF",
+        "tonalRamp": ["#3A2F22", "#5E4F3B", "#847059", "#A89176", "#C4AF94", "#DAC8AF", "#EADDC9", "#F7EFDF"]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The hero headline only, capped near 13ch."
+        "purpose": "The hero headline only, capped near 10ch."
       },
-      "wordmark": {
-        "displayName": "Wordmark",
-        "purpose": "Lowercase matthew with a lime dot in the header and footer."
+      "h2": {
+        "displayName": "Section Heading",
+        "purpose": "Work, About, and Contact headings."
+      },
+      "h3": {
+        "displayName": "Project Title",
+        "purpose": "Project names inside the Work section."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "The supporting sentence at 17px on mobile, capped near 47ch."
+        "purpose": "Project summaries and About copy at 17px, capped near 47ch."
       },
       "body-large": {
         "displayName": "Body Large",
-        "purpose": "The supporting sentence at 18px from 640px up."
-      },
-      "metadata": {
-        "displayName": "Metadata",
-        "purpose": "Footer location, links, and copyright."
+        "purpose": "The hero supporting line and section intros at 18px."
       },
       "ui": {
         "displayName": "UI",
-        "purpose": "Navigation and calls to action."
+        "purpose": "Rail descriptions, problem and outcome copy, and text links."
+      },
+      "metadata": {
+        "displayName": "Metadata",
+        "purpose": "Stack lines, background periods, and footer metadata."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase 12px labels with 0.16em tracking."
+      },
+      "accent": {
+        "displayName": "Accent",
+        "purpose": "Fraunces Italic for the hero supporting line only."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Fraunces Italic for the optional rail quote."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Lowercase matthew with an ochre dot in the header and footer."
       },
       "wordmark-small": {
         "displayName": "Footer Wordmark",
@@ -87,8 +119,8 @@
     "motion": [
       {
         "name": "hover-focus",
-        "value": "200ms cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Actions lift 2px; Social Links gain 6px of inline size and scale to 1.05, shifting neighbours. Reduced motion removes the movement."
+        "value": "150ms ease-out",
+        "purpose": "Colour and underline transitions plus a 2px arrow shift. No entrance animation; reduced motion removes the movement."
       }
     ],
     "breakpoints": [
@@ -102,148 +134,145 @@
       "name": "Shell",
       "kind": "custom",
       "refersTo": "shell",
-      "description": "The shared 1240px page shell with 24px mobile and 28px desktop gutters.",
-      "html": "<div class=\"ds-shell\"><p>Header, hero, and footer align here.</p></div>",
+      "description": "The shared 1240px page shell with 24px mobile and 28px desktop gutters. The hero illustration stays full-bleed.",
+      "html": "<div class='ds-shell'><p>Header, hero text, sections, and footer align here.</p></div>",
       "css": ".ds-shell{width:100%;max-width:1240px;margin-inline:auto;padding-inline:1.5rem}@media(min-width:1024px){.ds-shell{padding-inline:1.75rem}}"
     },
     {
       "name": "Site Header",
       "kind": "nav",
       "refersTo": "site-header",
-      "description": "Wordmark left and Social Links right in one flex row; below 768px the links collapse behind a menu button.",
-      "html": "<header class='ds-header'><a class='ds-wordmark' href='/' aria-label='Matthew Tan, home'>matthew<span class='ds-dot'></span></a><nav class='ds-nav' aria-label='Primary'><a class='ds-social' href='https://github.com/Mettyoutan' target='_blank' rel='noreferrer'><svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z'/></svg>GitHub</a><a class='ds-social' href='https://www.linkedin.com/in/matthew-tan-se/' target='_blank' rel='noreferrer'><svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Zm1.8 13.1H3.6V9h3.5v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z'/></svg>LinkedIn</a><a class='ds-social' href='mailto:metiu.tan@gmail.com'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='5' width='18' height='14' rx='2.5'/><path d='m3.5 7.5 7.3 5a2 2 0 0 0 2.4 0l7.3-5'/></svg>Email</a></nav></header>",
-      "css": ".ds-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:24px;font-family:Onest,system-ui,sans-serif;color:var(--color-ink,#151810)}@media(min-width:1024px){.ds-header{padding-block:32px}}.ds-wordmark{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:19px;font-weight:700;letter-spacing:-.02em;text-decoration:none;color:inherit}.ds-dot{width:8px;height:8px;border-radius:50%;background:var(--color-lime,#C7F04A)}.ds-nav{display:none;align-items:center;gap:12px;font-size:15px;font-weight:500}@media(min-width:768px){.ds-nav{display:flex}}.ds-social{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px;border-radius:9999px;color:var(--color-muted,#4F5549);text-decoration:none;transition:background-color 200ms ease-out,color 200ms ease-out,margin 200ms cubic-bezier(.22,1,.36,1),transform 200ms cubic-bezier(.22,1,.36,1)}.ds-social:focus-visible{background:var(--color-surface,#E6E9DD);color:var(--color-ink,#151810);margin-inline:3px;transform:scale(1.05)}@media(hover:hover){.ds-social:hover{background:var(--color-surface,#E6E9DD);color:var(--color-ink,#151810);margin-inline:3px;transform:scale(1.05)}}.ds-social svg{width:18px;height:18px}@media(prefers-reduced-motion:reduce){.ds-social:hover,.ds-social:focus-visible{margin-inline:0;transform:none}}"
+      "description": "Wordmark left and Work/About/Contact right in one flex row over the sky. No social links; below 768px the links collapse behind a menu button.",
+      "html": "<header class='ds-header'><a class='ds-wordmark' href='/' aria-label='Matthew Tan, home'>matthew<span class='ds-dot'></span></a><nav class='ds-nav' aria-label='Primary'><a href='#work'>Work</a><a href='#about'>About</a><a href='#contact'>Contact</a></nav></header>",
+      "css": ".ds-header{position:absolute;inset-inline:0;top:0;z-index:30;color:var(--color-cream,#F7EFDF)}.ds-header .ds-shell{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding-block:24px}@media(min-width:1024px){.ds-header .ds-shell{padding-block:32px}}.ds-nav{display:none;align-items:center;gap:32px;font-family:Onest,system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}@media(min-width:768px){.ds-nav{display:flex}}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-cream,#F7EFDF);text-decoration:none}.ds-nav a:hover{text-decoration:underline}"
     },
     {
       "name": "Wordmark",
       "kind": "custom",
       "refersTo": "wordmark",
-      "description": "Lowercase matthew in Bricolage Grotesque with a lime dot; accessible name is Matthew Tan, home.",
-      "html": "<a class=\"ds-wordmark\" href=\"/\" aria-label=\"Matthew Tan, home\">matthew<span class=\"ds-dot\"></span></a>",
-      "css": ".ds-wordmark{display:inline-flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:19px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--color-ink,#151810);text-decoration:none}.ds-dot{width:8px;height:8px;border-radius:50%;background:var(--color-lime,#C7F04A)}"
-    },
-    {
-      "name": "Social Link",
-      "kind": "custom",
-      "description": "An icon plus label in a pill, muted at rest; hover and focus give a sage surface, 6px of inline growth, and a 1.05 scale that shifts neighbours.",
-      "html": "<a class='ds-social' href='https://github.com/Mettyoutan' target='_blank' rel='noreferrer'><svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z'/></svg>GitHub</a>",
-      "css": ".ds-social{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px;border-radius:9999px;font-family:Onest,system-ui,sans-serif;font-size:15px;font-weight:500;color:var(--color-muted,#4F5549);text-decoration:none;transition:background-color 200ms ease-out,color 200ms ease-out,margin 200ms cubic-bezier(.22,1,.36,1),transform 200ms cubic-bezier(.22,1,.36,1)}.ds-social:focus-visible{background:var(--color-surface,#E6E9DD);color:var(--color-ink,#151810);margin-inline:3px;transform:scale(1.05)}@media(hover:hover){.ds-social:hover{background:var(--color-surface,#E6E9DD);color:var(--color-ink,#151810);margin-inline:3px;transform:scale(1.05)}}.ds-social svg{width:18px;height:18px}@media(prefers-reduced-motion:reduce){.ds-social:hover,.ds-social:focus-visible{margin-inline:0;transform:none}}"
+      "description": "Lowercase matthew in Bricolage Grotesque with an ochre dot; cream on the hero and dusk, ink on paper.",
+      "html": "<a class='ds-wordmark' href='/' aria-label='Matthew Tan, home'>matthew<span class='ds-dot'></span></a>",
+      "css": ".ds-wordmark{display:inline-flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:19px;font-weight:700;line-height:1;letter-spacing:-.02em;color:currentColor;text-decoration:none}.ds-dot{width:8px;height:8px;border-radius:50%;background:var(--color-ochre,#C9A25E)}"
     },
     {
       "name": "Navigation Panel",
       "kind": "nav",
-      "description": "The mobile disclosure under the header: a 44px menu button and a paper panel of the same Social Links, icon plus label, pushing the page down.",
-      "html": "<details class='ds-menu'><summary aria-label='Menu'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M4 7h16M4 12h16M4 17h16'/></svg></summary><nav class='ds-panel' aria-label='Primary'><a href='https://github.com/Mettyoutan' target='_blank' rel='noreferrer'><svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z'/></svg>GitHub</a><a href='https://www.linkedin.com/in/matthew-tan-se/' target='_blank' rel='noreferrer'><svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Zm1.8 13.1H3.6V9h3.5v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z'/></svg>LinkedIn</a><a href='mailto:metiu.tan@gmail.com'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='5' width='18' height='14' rx='2.5'/><path d='m3.5 7.5 7.3 5a2 2 0 0 0 2.4 0l7.3-5'/></svg>Email</a></nav></details>",
-      "css": ".ds-menu summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid color-mix(in srgb,var(--color-ink,#151810) 15%,transparent);border-radius:50%;cursor:pointer;list-style:none}.ds-menu summary::-webkit-details-marker{display:none}.ds-menu summary svg{width:20px;height:20px}.ds-panel{display:flex;flex-direction:column;gap:4px;margin-top:16px;padding:8px;border:1px solid color-mix(in srgb,var(--color-ink,#151810) 15%,transparent);border-radius:16px;background:var(--color-paper,#F3F5EF);font-family:Onest,system-ui,sans-serif;font-size:15px;font-weight:500}.ds-panel a{display:flex;align-items:center;gap:12px;min-height:44px;padding-inline:12px;border-radius:12px;color:var(--color-muted,#4F5549);text-decoration:none}.ds-panel a svg{width:18px;height:18px;flex:none}.ds-panel a:hover{background:var(--color-surface,#E6E9DD);color:var(--color-ink,#151810)}"
+      "description": "The mobile disclosure under the header: a 44px circle button and a rail-cream panel of Work, About, and Contact links. No focus trap and no JavaScript.",
+      "html": "<details class='ds-menu'><summary aria-label='Menu'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M4 7h16M4 12h16M4 17h16'/></svg></summary><nav class='ds-panel' aria-label='Primary'><a href='#work'>Work</a><a href='#about'>About</a><a href='#contact'>Contact</a></nav></details>",
+      "css": ".ds-menu summary{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid color-mix(in srgb,var(--color-cream,#F7EFDF) 30%,transparent);border-radius:50%;color:var(--color-cream,#F7EFDF);cursor:pointer;list-style:none}.ds-menu summary::-webkit-details-marker{display:none}.ds-panel{display:flex;flex-direction:column;gap:4px;margin-top:16px;padding:8px;border:1px solid color-mix(in srgb,var(--color-ink,#221E18) 10%,transparent);border-radius:16px;background:var(--color-rail,#EADCC4);font-family:Onest,system-ui,sans-serif;font-size:15px;font-weight:500;color:var(--color-ink,#221E18)}.ds-panel a{display:flex;align-items:center;min-height:44px;padding-inline:12px;border-radius:12px;text-decoration:none;color:inherit}.ds-panel a:hover{background:var(--color-paper,#F4E9D6)}"
     },
     {
       "name": "Hero",
       "kind": "custom",
       "refersTo": "hero",
-      "description": "A 7/5 split: lime star, headline, supporting sentence, and two actions at left; a full-colour 4:5 portrait with lime halo and lilac ring at right. The blue plus is desktop-only.",
-      "html": "<section class=\"ds-hero\"><div class=\"ds-hero__text\"><span class=\"ds-star\">✦</span><h1>Software that works, and explains itself.</h1><p>I’m Matthew, a designer and full-stack developer in Jakarta, currently studying Computer Science at BINUS. I design and build web and mobile apps, from the first sketch to production.</p><div class=\"ds-hero__actions\"><a class=\"ds-primary\" href=\"https://github.com/Mettyoutan\">See my work</a><a class=\"ds-secondary\" href=\"mailto:metiu.tan@gmail.com\">Get in touch</a></div></div><div class=\"ds-hero__portrait\"><span class=\"ds-halo\"></span><span class=\"ds-ring\"></span><div class=\"ds-plate\"></div></div></section>",
-      "css": ".ds-hero{display:grid;align-items:center;gap:64px;padding-top:32px;font-family:Onest,system-ui,sans-serif;color:var(--color-ink,#151810)}@media(min-width:1024px){.ds-hero{grid-template-columns:7fr 5fr;gap:40px;padding-top:56px}}.ds-hero__text{position:relative}.ds-star{display:block;margin-bottom:20px;color:var(--color-lime,#C7F04A);font-size:24px}@media(min-width:640px){.ds-star{position:absolute;left:-24px;top:12px;margin:0;font-size:32px}}.ds-hero h1{max-width:13ch;margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(3rem,7.2vw,5.8rem);font-weight:700;line-height:.95;letter-spacing:-.035em;text-wrap:pretty}.ds-hero p{max-width:48ch;margin:28px 0 0;font-size:17px;line-height:1.65;color:var(--color-muted,#4F5549)}@media(min-width:640px){.ds-hero p{font-size:18px}}.ds-hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.ds-primary,.ds-secondary{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:9999px;font-size:15px;font-weight:600;text-decoration:none}.ds-primary{background:var(--color-lime,#C7F04A);color:var(--color-ink,#151810)}.ds-primary:hover{background:var(--color-lime-strong,#B8E33B)}.ds-secondary{border:1px solid color-mix(in srgb,var(--color-ink,#151810) 25%,transparent);color:var(--color-ink,#151810)}.ds-secondary:hover{border-color:var(--color-ink,#151810)}.ds-hero__portrait{position:relative;width:100%;max-width:380px;margin-inline:auto}.ds-halo{position:absolute;right:-24px;top:-32px;width:224px;height:224px;border-radius:50%;background:var(--color-lime,#C7F04A)}@media(min-width:640px){.ds-halo{right:-32px;width:288px;height:288px}}.ds-ring{position:absolute;left:-16px;bottom:-16px;width:48px;height:48px;border:6px solid var(--color-lilac,#A88BFF);border-radius:50%}.ds-plate{position:relative;aspect-ratio:4/5;border-radius:16px;background:var(--color-surface,#E6E9DD);overflow:hidden}"
+      "description": "The illustrated field with the character at right, the headline at left, a Fraunces supporting line, two text links, and the cream Section Rail at the bottom. The photo is gone.",
+      "html": "<section class='ds-hero'><div class='ds-hero__field'></div><div class='ds-hero__text'><h1>I like the part after the idea.</h1><p>I design and build web and mobile apps, from first sketch to production — currently studying Computer Science at BINUS, Jakarta.</p><div class='ds-hero__actions'><a class='ds-link' href='#work'>See the work <span aria-hidden='true'>→</span></a><a class='ds-link' href='#contact'>Get in touch <span aria-hidden='true'>→</span></a></div></div><div class='ds-rail'><a href='#work'>Work</a><a href='#about'>About</a><a href='#contact'>Contact</a></div></section>",
+      "css": ".ds-hero{position:relative;display:flex;min-height:100svh;flex-direction:column;background:var(--color-sky,#2F6278);font-family:Onest,system-ui,sans-serif;color:var(--color-cream,#F7EFDF)}.ds-hero__field{position:absolute;inset:0;background:linear-gradient(135deg,var(--color-sky,#2F6278),#93C9C9);z-index:0}.ds-hero__text{position:relative;z-index:10;width:min(100%,40rem);padding:144px 28px 80px}.ds-hero h1{max-width:10ch;margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(3.25rem,7.5vw,7.5rem);font-weight:700;line-height:.9;letter-spacing:-.04em;color:var(--color-cream,#F7EFDF)}.ds-hero p{max-width:38ch;margin:24px 0 0;font-family:Fraunces,Georgia,serif;font-size:18px;font-style:italic;line-height:1.6;color:var(--color-cream,#F7EFDF)}.ds-hero__actions{display:flex;flex-wrap:wrap;gap:24px;margin-top:28px}.ds-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:500;color:inherit;text-decoration:underline;text-decoration-color:var(--color-ochre,#C9A25E)}.ds-rail{position:relative;z-index:20;margin-top:-16px;border-radius:24px 24px 0 0;background:var(--color-rail,#EADCC4);color:var(--color-ink,#221E18);padding:32px 28px}"
     },
     {
-      "name": "Primary Action",
+      "name": "Section Rail",
       "kind": "custom",
-      "description": "Lime pill with ink label; hover deepens to lime-strong and focus uses an ink ring.",
-      "html": "<a class=\"ds-primary\" href=\"https://github.com/Mettyoutan\" target=\"_blank\" rel=\"noreferrer\">See my work</a>",
-      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:9999px;background:var(--color-lime,#C7F04A);color:var(--color-ink,#151810);font-family:Onest,system-ui,sans-serif;font-size:15px;font-weight:600;text-decoration:none;transition:background-color 150ms ease}.ds-primary:hover{background:var(--color-lime-strong,#B8E33B)}.ds-primary:focus-visible{outline:2px solid var(--color-ink,#151810);outline-offset:3px}"
+      "description": "A cream index at the bottom of the hero with three line icons, 13px labels, 15px descriptions, and Explore links. The optional quote takes a fourth column.",
+      "html": "<nav class='ds-index' aria-label='Page sections'><a href='#work'><span class='ds-index__icon'>≡</span><span><strong>Work</strong><span>Selected projects, with the problem and the outcome.</span><span>Explore →</span></span></a><a href='#about'><span class='ds-index__icon'>◌</span><span><strong>About</strong><span>How I work, what I know, and where I study.</span><span>Explore →</span></span></a><a href='#contact'><span class='ds-index__icon'>✉</span><span><strong>Contact</strong><span>Email, GitHub, and LinkedIn.</span><span>Explore →</span></span></a></nav>",
+      "css": ".ds-index{display:grid;gap:32px;background:var(--color-rail,#EADCC4);color:var(--color-ink,#221E18);padding:32px 28px;border-radius:24px 24px 0 0}@media(min-width:1024px){.ds-index{grid-template-columns:repeat(3,1fr);gap:0}}.ds-index a{display:flex;align-items:flex-start;gap:16px;min-height:44px;text-decoration:none;color:inherit}.ds-index__icon{font-size:24px;line-height:1;color:var(--color-ochre,#C9A25E)}.ds-index strong{display:block;font-family:Onest,system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--color-muted,#6B5F4E)}.ds-index span span{display:block;margin-top:8px;font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--color-ink,#221E18) 80%,transparent)}"
     },
     {
-      "name": "Secondary Action",
+      "name": "Text Link",
       "kind": "custom",
-      "description": "Transparent pill with a 1px ink/25 border and an ink hover border.",
-      "html": "<a class=\"ds-secondary\" href=\"mailto:metiu.tan@gmail.com\">Get in touch</a>",
-      "css": ".ds-secondary{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border:1px solid color-mix(in srgb,var(--color-ink,#151810) 25%,transparent);border-radius:9999px;color:var(--color-ink,#151810);font-family:Onest,system-ui,sans-serif;font-size:15px;font-weight:600;text-decoration:none;transition:border-color 150ms ease}.ds-secondary:hover{border-color:var(--color-ink,#151810)}.ds-secondary:focus-visible{outline:2px solid var(--color-ink,#151810);outline-offset:3px}"
+      "description": "A 15px medium link with a 44px target and an ochre underline that becomes currentColor on hover. The arrow shifts 2px.",
+      "html": "<a class='ds-link' href='#work'>Repository <span aria-hidden='true'>→</span></a>",
+      "css": ".ds-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:Onest,system-ui,sans-serif;font-size:15px;font-weight:500;color:currentColor;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--color-ochre,#C9A25E);transition:text-decoration-color 150ms ease-out}.ds-link:hover{text-decoration-color:currentColor}.ds-link span{transition:transform 150ms ease-out}.ds-link:hover span{transform:translateX(2px)}"
     },
     {
-      "name": "Portrait",
+      "name": "Work Entry",
       "kind": "custom",
-      "description": "A 4:5 full-colour portrait with a 16px radius, no border, no shadow, and a soft surface while loading.",
-      "html": "<figure class=\"ds-portrait\"><div class=\"ds-portrait__mat\"></div><figcaption>Matthew Tan / Jakarta</figcaption></figure>",
-      "css": ".ds-portrait{position:relative;width:100%;max-width:380px;margin:0 auto;font-family:Onest,system-ui,sans-serif;font-size:13px;color:var(--color-muted,#4F5549)}.ds-portrait__mat{aspect-ratio:4/5;border-radius:16px;background:var(--color-surface,#E6E9DD);overflow:hidden}.ds-portrait figcaption{padding-top:10px}"
+      "description": "A 7/5 editorial row: a 16:10 plate at left and the project story at right, separated by 1px ink/10 rules. No card, no shadow.",
+      "html": "<article class='ds-work'><div class='ds-work__plate'></div><div><h3>TechGadget</h3><p>A production-shaped backend for a tech-gadget store.</p><dl><dt>Problem</dt><dd>Orders must stay truthful after a product changes.</dd><dt>Outcome</dt><dd>Order line items snapshot the product at purchase.</dd></dl><span>Java 25 · Spring Boot 4 · PostgreSQL</span><a class='ds-link' href='#work'>Repository →</a></div></article>",
+      "css": ".ds-work{display:grid;gap:32px;padding-block:40px;border-top:1px solid color-mix(in srgb,var(--color-ink,#221E18) 10%,transparent);font-family:Onest,system-ui,sans-serif;color:var(--color-ink,#221E18)}@media(min-width:1024px){.ds-work{grid-template-columns:7fr 5fr;gap:40px;padding-block:56px}}.ds-work__plate{aspect-ratio:16/10;border-radius:12px;background:var(--color-rail,#EADCC4)}.ds-work h3{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:30px;line-height:1.15;letter-spacing:-.02em}.ds-work p{margin:16px 0 0;font-size:17px;line-height:1.65;color:color-mix(in srgb,var(--color-ink,#221E18) 80%,transparent)}.ds-work dt{margin-top:20px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--color-muted,#6B5F4E)}.ds-work dd{margin:6px 0 0;font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--color-ink,#221E18) 80%,transparent)}"
+    },
+    {
+      "name": "Contact",
+      "kind": "custom",
+      "description": "A dusk panel with cream text, a large email link, and GitHub/LinkedIn links. The footer shares the ground.",
+      "html": "<section class='ds-contact'><h2>Let’s make something.</h2><p>I’m glad to talk about a project, a role, or a problem worth solving.</p><a class='ds-contact__mail' href='mailto:metiu.tan@gmail.com'>metiu.tan@gmail.com</a><nav><a href='https://github.com/Mettyoutan'>GitHub</a><a href='https://www.linkedin.com/in/matthew-tan-se/'>LinkedIn</a></nav></section>",
+      "css": ".ds-contact{background:var(--color-dusk,#1E3A47);color:var(--color-cream,#F7EFDF);padding:96px 28px;font-family:Onest,system-ui,sans-serif}@media(min-width:1024px){.ds-contact{padding:128px 28px}}.ds-contact h2{max-width:12ch;margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:clamp(2.25rem,4.4vw,3.75rem);line-height:1;letter-spacing:-.03em}.ds-contact p{max-width:62ch;margin-top:24px;font-size:18px;line-height:1.6;color:var(--color-dusk-muted,#C7B9A3)}.ds-contact__mail{display:inline-block;margin-top:24px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:30px;font-weight:700;color:var(--color-cream,#F7EFDF);text-decoration:underline;text-decoration-color:var(--color-ochre,#C9A25E);text-underline-offset:4px}.ds-contact nav{display:flex;gap:24px;margin-top:32px;font-size:15px;font-weight:500}.ds-contact nav a{color:inherit;text-decoration:none}"
     },
     {
       "name": "Footer",
       "kind": "custom",
-      "description": "A 1px ink/10 top rule with the wordmark left and location, GitHub, email, and copyright right.",
-      "html": "<footer class=\"ds-footer\"><p class=\"ds-wordmark\">matthew<span class=\"ds-dot ds-dot--small\"></span></p><div class=\"ds-footer__meta\"><span>Jakarta, Indonesia</span><a href=\"https://github.com/Mettyoutan\" target=\"_blank\" rel=\"noreferrer\">GitHub</a><a href=\"mailto:metiu.tan@gmail.com\">metiu.tan@gmail.com</a><span>© 2026 Matthew Tan</span></div></footer>",
-      "css": ".ds-footer{display:flex;flex-direction:column;gap:20px;padding-block:24px;border-top:1px solid color-mix(in srgb,var(--color-ink,#151810) 10%,transparent);font-family:Onest,system-ui,sans-serif;color:var(--color-muted,#4F5549)}@media(min-width:640px){.ds-footer{flex-direction:row;align-items:center;justify-content:space-between}}.ds-footer .ds-wordmark{font-size:16px}.ds-dot--small{width:6px;height:6px}.ds-footer__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:13px}.ds-footer__meta a{color:inherit;text-decoration:none}.ds-footer__meta a:hover{color:var(--color-ink,#151810)}"
-    },
-    {
-      "name": "Marks",
-      "kind": "custom",
-      "description": "A 32px lime star, a 48px lilac ring with 6px border, and a 20px blue plus. All decorative and aria-hidden.",
-      "html": "<div class=\"ds-marks\" aria-hidden=\"true\"><svg class=\"ds-star\" viewBox=\"0 0 28 28\"><path d=\"M14 0c.8 8.4 5.6 13.2 14 14-8.4.8-13.2 5.6-14 14-.8-8.4-5.6-13.2-14-14C8.4 13.2 13.2 8.4 14 0Z\" fill=\"currentColor\"/></svg><span class=\"ds-ring\"></span><svg class=\"ds-plus\" viewBox=\"0 0 32 32\"><path d=\"M16 4v24M4 16h24\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg></div>",
-      "css": ".ds-marks{display:flex;align-items:center;gap:24px}.ds-star{width:32px;height:32px;color:var(--color-lime,#C7F04A)}.ds-ring{display:block;width:48px;height:48px;border:6px solid var(--color-lilac,#A88BFF);border-radius:50%}.ds-plus{width:20px;height:20px;color:var(--color-blue,#3B5BFF)}"
+      "description": "A dusk footer separated by a 1px cream/15 rule with the wordmark, location, links, and copyright.",
+      "html": "<footer class='ds-footer'><p class='ds-wordmark'>matthew<span class='ds-dot'></span></p><div><span>Jakarta, Indonesia</span><a href='https://github.com/Mettyoutan'>GitHub</a><a href='https://www.linkedin.com/in/matthew-tan-se/'>LinkedIn</a><a href='mailto:metiu.tan@gmail.com'>metiu.tan@gmail.com</a><span>© 2026 Matthew Tan</span></div></footer>",
+      "css": ".ds-footer{background:var(--color-dusk,#1E3A47);color:var(--color-dusk-muted,#C7B9A3);font-family:Onest,system-ui,sans-serif}.ds-footer>div,.ds-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:32px 28px;border-top:1px solid color-mix(in srgb,var(--color-cream,#F7EFDF) 15%,transparent)}.ds-footer .ds-wordmark{color:var(--color-cream,#F7EFDF)}.ds-footer a{color:inherit;text-decoration:none;font-size:13px}.ds-footer a:hover{color:var(--color-cream,#F7EFDF)}"
     }
   ],
   "narrative": {
-    "northStar": "Warm Studio",
-    "overview": "The portfolio opens like a small design studio: a warm sage paper ground, dark ink type, and one sharp lime accent. The hero is a type-led split composition, not a stack list or a card grid. A thesis headline carries the left side; a full-colour portrait holds the right, with a lime halo breaking its top-right edge. Three precise marks — a lime star, a lilac ring, and a blue plus — give the page energy without doodle clutter. The interface recedes. There are no sheets, index rails, construction grids, mono labels, sheet numbers, or revision marks. The page flows normally, with no entrance animation and no scroll snap.",
+    "northStar": "Open Sky",
+    "overview": "The portfolio opens like a page tucked into a field: a wide illustrated sky, a character working on a laptop in the grass, warm paper below, and a cream rail rising out of the hill. The interface recedes. Bricolage Grotesque carries the thesis at display scale; Onest keeps the body calm; Fraunces Italic gives the supporting line a human voice. The palette is warm paper, deep ink, sun ochre, olive, and dusk, with the illustration's blue as the one large field. There are no cards, no shadows, no raised buttons, no glass, and no entrance animation.",
     "keyCharacteristics": [
-      "Sage paper ground, ink type, and lime used only as a fill or mark.",
-      "Bricolage Grotesque at display scale; Onest for body and UI.",
-      "A shared 1240px shell with generous gutters, not a full-bleed poster.",
-      "One photograph: a 4:5 full-colour portrait with a 16px radius.",
-      "Three authored geometric marks, all hidden from assistive technology.",
-      "Motion limited to hover and focus transitions."
+      "A full-bleed illustrated hero with a character at work, not a portrait.",
+      "Cream paper, deep ink, ochre as a mark, olive as a quiet echo, dusk as a close.",
+      "Bricolage at display scale; Onest for body and UI; Fraunces Italic for one supporting voice.",
+      "A cream Section Rail at the bottom of the hero, with three line icons.",
+      "Flat text links, no raised depth, no card chrome, no page-load motion.",
+      "Own-world recognition: the sky field, the rail, and the wordmark dot identify the page with all content removed."
     ],
     "rules": [
       {
-        "name": "The Lime Fill Rule",
-        "body": "Lime is a fill and a mark colour. It never sets body text, a headline, or a link label on paper.",
+        "name": "The Ochre Mark Rule",
+        "body": "Ochre is a fill, underline, dot, or icon colour. It never sets body text on paper; its contrast is roughly 2:1.",
         "section": "colors"
       },
       {
-        "name": "The Two-Mark Rule",
-        "body": "Lilac belongs to the ring; blue belongs to the plus. They never become section backgrounds, text colours, or extra decoration.",
+        "name": "The Cream on Dusk Rule",
+        "body": "Text on the dusk panel is cream or dusk-muted. Ink is never used on dusk.",
         "section": "colors"
       },
       {
-        "name": "The Paper Ground Rule",
-        "body": "The ground is a faint sage paper, not cream, bone, or warm beige. The cool cast is what keeps the page from becoming a generic warm portfolio.",
+        "name": "The Scrim Rule",
+        "body": "The illustration's horizon is pale. Small cream text sits on a same-hue scrim that reaches at least 4.5:1. The scrim is functional, not decoration.",
         "section": "colors"
       },
       {
         "name": "The One Display Rule",
-        "body": "Bricolage Grotesque sets the hero headline and the wordmark. It never sets body copy, navigation, or footer metadata.",
+        "body": "Bricolage sets the hero headline, section headings, project titles, the contact heading, and the wordmark. It never sets body copy, navigation, or metadata.",
         "section": "typography"
       },
       {
         "name": "The Measure Rule",
-        "body": "The supporting sentence stays near 47ch. A longer measure turns the thesis into a paragraph.",
+        "body": "The hero supporting line stays near 38ch; body copy stays near 47ch; the display stays near 10ch.",
         "section": "typography"
       },
       {
         "name": "The Tracking Floor Rule",
-        "body": "Display tracking stops at -0.035em. Tighter is a different typeface, not a refinement.",
+        "body": "Display tracking stops at -0.04em. Tighter is a different typeface, not a refinement.",
         "section": "typography"
       },
       {
-        "name": "The Flat Paper Rule",
-        "body": "Elevation is not a material here. Use a 1px rule or a layer of colour; never a shadow, glass panel, or floating card.",
+        "name": "The Flat Content Rule",
+        "body": "If an element needs to float, it is a mistake. The rail is a page-level band, not a card; the project plates are images, not tiles.",
         "section": "elevation"
+      },
+      {
+        "name": "The One Character Rule",
+        "body": "The hero character is the only illustration of Matthew. Do not add a second character, a dog, or spot illustrations without a new decision.",
+        "section": "assets"
       }
     ],
     "dos": [
-      "Do route colour, type, and spacing through the CSS tokens in src/app/globals.css; no raw hex in components.",
-      "Do keep one full-colour portrait and one 4:5 ratio.",
-      "Do keep every mark decorative and out of the reading order.",
-      "Do use the same shell for header, hero, and footer.",
-      "Do keep the supporting sentence near 47ch and the headline near 13ch.",
-      "Do preserve the 390px and 1440px compositions with no horizontal overflow."
+      "Do route colour and type through the tokens in src/app/globals.css; no raw hex in components.",
+      "Do keep the hero illustration as the only full-bleed field.",
+      "Do keep the rail cream, flat, and overlapped by 16px over the grass.",
+      "Do keep small text on the scrimmed image or on paper; never on the pale horizon.",
+      "Do keep the mobile hero as a solid sky panel, a 4:3 band, and a stacked rail.",
+      "Do keep one H1, one H2 per section, and 390/1440 compositions without horizontal overflow."
     ],
     "donts": [
-      "Don't bring back sheets, construction grids, sheet numbers, mono labels, revision stamps, or proximity snap.",
-      "Don't use lime for text on paper.",
-      "Don't spread lilac or blue beyond the ring and plus.",
-      "Don't add a stack list, BINUS badge, CS sticker, or student label to the hero. BINUS appears once, in the supporting sentence.",
-      "Don't add cards, shadows, glass, gradient text, or decorative arrows.",
-      "Don't add entrance animation or scroll choreography.",
-      "Don't ship placeholder projects, experience, certifications, metrics, or testimonials."
+      "Don't bring back the portrait, lime, lilac, electric blue, sage, raised buttons, glass, shadows on content, or entrance animation.",
+      "Don't add cards, nested cards, gradient text, or decorative arrows.",
+      "Don't use ochre for body text on paper.",
+      "Don't add a second character, a dog, or sketch-style SVG scenes.",
+      "Don't copy the reference's “look up. stay curious.”, its journal sections, or its quote.",
+      "Don't ship placeholder projects, testimonials, metrics, certifications, or employer names."
     ]
   }
 }

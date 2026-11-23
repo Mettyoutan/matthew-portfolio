@@ -45,11 +45,11 @@ Load skills in this order:
    CSS-first `@theme` config. Every colour, type, and spacing value comes
    from a token; no raw hex values in components.
 
-Precedence: the spec (GitHub issue #2) and `docs/adr/0002-warm-studio-hero.md`
-win over any skill's generic default. The brief pins Warm studio, the 1240px
-shell, the palette, the type scale, and the no-entrance-motion rule; skills
-inform execution, not direction. The content scope and non-visual requirements
-live in `PRODUCT.md`.
+Precedence: the spec (GitHub issue #4) and `docs/adr/0003-open-sky.md` win over
+any skill's generic default. The brief pins Open Sky, the 1240px shell, the
+palette, the type scale, the illustrated character, and the no-entrance-motion
+rule; skills inform execution, not direction. The content scope and non-visual
+requirements live in `PRODUCT.md`.
 
 Before calling UI work done:
 

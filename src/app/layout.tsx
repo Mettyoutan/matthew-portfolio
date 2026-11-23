@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Onest } from "next/font/google";
+import { Bricolage_Grotesque, Fraunces, Onest } from "next/font/google";
 import { meta } from "@/content/site";
 import "./globals.css";
 
@@ -12,6 +12,13 @@ const bricolage = Bricolage_Grotesque({
 const onest = Onest({
   subsets: ["latin"],
   variable: "--font-onest",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["italic"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -43,7 +50,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${onest.variable}`}>
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${onest.variable} ${fraunces.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

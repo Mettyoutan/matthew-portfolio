@@ -1,98 +1,102 @@
 ---
-version: 1
+version: 2
 slug: "src-app-page-tsx"
 primary_target: "src/app/page.tsx"
 related_targets: []
 ---
 
-# Surface brief — Warm studio hero
+# Surface brief — Open Sky
 
 ## Scope and mode
 
-Web, Experience mode. This pass replaces the Issued Drawing hero with the Warm
-studio hero and a quiet contact footer. The header, hero, and footer are the only
-surfaces; About and the remaining sections follow in later passes. The old
-drawing components, sheet metadata, design specimen route, and temporary
-prototype route are removed.
+Web, Experience mode. This pass replaces the Warm studio portfolio with Open Sky:
+a four-section illustrated page (Hero, Work, About, Contact) and a shared dusk
+footer. The old portrait, lime accent, raised buttons, geometric marks, and
+nine-section plan are retired. The illustration leads; the interface recedes.
 
 ## Audience and job
 
-Primary: collaborators, clients, peers, and recruiters who need to understand
-Matthew's range quickly. Secondary: recruiters screening from a CV or GitHub
-profile, usually on a phone. Matthew maintains the site by editing one typed
-content module.
+Primary: collaborators, clients, peers, and recruiters who arrive from a CV,
+GitHub, or a shared link and need to understand Matthew's range quickly.
+Secondary: recruiters screening on a phone who need to find work and skills
+without a separate skills grid.
 
-Job of this surface: show that Matthew designs and builds web and mobile apps,
-from first sketch to production, and make the next step obvious without relying
-on project screenshots or fabricated proof.
+Job of this surface: make the visitor trust the craft before they read a claim.
+The site itself is the first project: illustration, type, contrast, spacing, and
+performance are the evidence.
 
 ## Action and proof
 
-Action: read the thesis, recognise the design-plus-engineering range, then open
-GitHub or email. Proof on hand: the portrait, the working GitHub profile, and the
-email address. No project screenshots, testimonials, client logos, metrics, or
-employer names are invented.
+Action: read the thesis, recognise the design-plus-engineering range, then open a
+project repository or send an email.
+
+Proof on hand: the illustrated character, three real GitHub projects
+(TechGadget, Wassist, Rentara), the typed content module, the working GitHub
+profile, LinkedIn, and email. No testimonials, client logos, metrics, employer
+names, or invented project claims.
 
 ## Constraints
 
-- No entrance animation; hover and focus transitions only, disabled under
-  reduced motion.
+- No entrance animation, scroll choreography, parallax, glass, or raised
+  buttons. Hover and focus transitions only, removed under reduced motion.
 - Static rendering, no backend, no client components, no new dependencies.
-- Performance: LCP under 2.5s, CLS under 0.1, priority portrait with explicit
-  dimensions.
-- Accessibility: one h1, skip link, labelled navigation, visible focus, AA
-  contrast, descriptive portrait alt, decorative marks hidden from assistive
-  technology, no horizontal overflow at 390px or 200 percent zoom.
-- Lime is a fill and mark colour only; it never sets body text.
+- The hero illustration is 1376×768 and 177KB. It is soft on a 2x display; accept
+  it for this pass and record the limitation.
+- The hero's pale horizon requires same-hue scrims behind small cream text. The
+  scrims are functional, not decoration.
+- Mobile uses a solid deep-sky text panel, a 4:3 image band, and the stacked rail;
+  desktop uses the image behind the text and the rail below it.
+- One h1, one h2 per section, skip link, labelled navigation, visible focus, AA
+  contrast, descriptive alt text, no horizontal overflow at 390px or 200% zoom.
 - All copy lives in `src/content/site.ts`; components contain no copy.
+- The reference's copy is not reused.
 
 ## Chosen direction and memorable moment
 
-Warm studio. A warm sage paper ground, dark ink, and a lime accent carry a
-type-led split hero: a thesis headline at left, a full-colour portrait at right,
-and three precise geometric marks — a lime star, a lilac ring, and a blue plus.
-The memorable moment is the portrait held slightly wider than the old shell with
-the lime halo breaking its top-right edge, framed by a hand-set typographic
-composition rather than cards or chrome.
+Open Sky. A wide blue field, a character working on a laptop in the grass, warm
+cream paper, deep ink, sun ochre, olive, and a dusk close. Bricolage Grotesque
+carries the thesis; Onest keeps the body calm; Fraunces Italic gives the
+supporting line a human voice.
+
+The memorable moment is the cream section rail rising out of the grass at the
+bottom of the hero — a page tucked into the field, indexing the work below. The
+character looks at the laptop, not at the visitor; the site feels like a place to
+think rather than a pitch.
 
 ## Unresolved decisions
 
-About is deferred but confirmed for the next pass; its copy stays in the content
-module. Real projects, experience entries, certification, CV file, and Instagram
-remain unresolved. The LinkedIn profile URL is supplied. The portrait is the
-existing final asset; if it reads too dark in review, ask Matthew for a brighter
-crop rather than altering his likeness.
+The hero 2x export is not available yet. The rail quote is optional and not
+supplied, so the rail ships three items. Project screenshots are replaced by
+authored geometric covers for this pass; the project facts are real. The Open
+Graph image is out of scope. The name "Open Sky" is a working name.
 
 ## Direction contract
 
-**THESIS:** A warm, type-led studio introduction that proves design sensibility
-and full-stack range in one viewport. It refuses the cold technical-drawing
-portfolio, the stack-list hero, and the student badge.
+**THESIS:** A calm, illustrated portfolio where the site itself is the proof.
+It refuses the bright near-white CV page, the headshot hero, the nine-section
+checklist, and the raised-button template.
 
-**OWN-WORLD:** Sage paper #F3F5EF, ink #151810, muted #4F5549, lime #C7F04A,
-lime-strong #B8E33B, lilac #A88BFF, blue #3B5BFF, soft surface #E6E9DD.
-Bricolage Grotesque at display scale; Onest for body and UI. Pills, a lowercase
-wordmark with a lime dot, a 16px portrait radius, and three authored geometric
-marks. Recognisable with all content removed.
+**OWN-WORLD:** Warm paper #F4E9D6, field ink #221E18, muted #6B5F4E, sun ochre
+#C9A25E, olive #7E7A52, dusk #1E3A47, rail cream #EADCC4, deep sky #2F6278.
+Bricolage Grotesque display, Onest body, Fraunces Italic accent. A full-bleed
+illustrated field, a cream rail with three line icons, a lowercase wordmark with
+an ochre dot, flat text links, no cards, no shadows. Recognisable with all
+content removed.
 
 **STORY:** The visitor understands that Matthew designs and builds web and mobile
-apps in Jakarta, is currently studying Computer Science at BINUS, and can take a
-product from first sketch to production. They trust the range, then open GitHub
-or email.
+apps in Jakarta, studies Computer Science at BINUS, and can carry a product from
+sketch to production. They see three real projects with problems and outcomes,
+scan his toolkit and background, then email him or open GitHub.
 
-**FIRST VIEWPORT:** A 1240px shell with 24px mobile and 28px desktop gutters.
-Header: lowercase matthew wordmark with a lime dot left, GitHub, LinkedIn, and
-Email Social Links with icons and labels right, each growing slightly on hover
-and focus. Below 768px a menu button opens a Navigation Panel with the same
-links. Hero: 12-column grid with a 7/5 split;
-headline and supporting sentence at left, two pill calls to action, a blue plus
-at the text block's bottom-right; a 4:5 full-colour portrait at right with a
-lime halo behind its top-right corner and a lilac ring at its bottom-left. Mobile
-stacks in reading order: header, star, headline, body, calls to action, portrait.
-Footer: a 1px top rule, wordmark, Jakarta, GitHub, email, and copyright.
+**FIRST VIEWPORT:** Header over the sky: wordmark left, Work/About/Contact right.
+Hero: the character at right on the hill, the headline at left, a serif
+supporting line, two text links, and the cream rail at the bottom with Work,
+About, and Contact. The rail overlaps the grass by 16px. Desktop is 1240px
+shelled text over a full-bleed image; mobile is a solid sky panel, a 4:3 image
+band anchored right, then the stacked rail.
 
-**FORM:** Margin-notes hero, prototype A approved by the brief; seed: none
-(unavailable).
+**FORM:** Pinned by the approved reference and the supplied illustration; no
+concept roll was run. Seed: none (unavailable).
 
 **FINISH:** unreviewed and undocumented is unfinished; this build ends with the
 finish review, the verdict, DESIGN.md, and every shipping raster carrying its
