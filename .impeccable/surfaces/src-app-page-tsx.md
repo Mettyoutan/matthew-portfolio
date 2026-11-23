@@ -58,10 +58,10 @@ composition rather than cards or chrome.
 ## Unresolved decisions
 
 About is deferred but confirmed for the next pass; its copy stays in the content
-module. Real projects, experience entries, certification, CV file, LinkedIn, and
-Instagram remain unresolved. The portrait is the existing final asset; if it
-reads too dark in review, ask Matthew for a brighter crop rather than altering
-his likeness.
+module. Real projects, experience entries, certification, CV file, and Instagram
+remain unresolved. The LinkedIn profile URL is supplied. The portrait is the
+existing final asset; if it reads too dark in review, ask Matthew for a brighter
+crop rather than altering his likeness.
 
 ## Direction contract
 
@@ -81,8 +81,10 @@ product from first sketch to production. They trust the range, then open GitHub
 or email.
 
 **FIRST VIEWPORT:** A 1240px shell with 24px mobile and 28px desktop gutters.
-Header: lowercase matthew wordmark with a lime dot left, Work and Contact centre
-at desktop, availability badge right. Hero: 12-column grid with a 7/5 split;
+Header: lowercase matthew wordmark with a lime dot left, GitHub, LinkedIn, and
+Email Social Links with icons and labels right, each growing slightly on hover
+and focus. Below 768px a menu button opens a Navigation Panel with the same
+links. Hero: 12-column grid with a 7/5 split;
 headline and supporting sentence at left, two pill calls to action, a blue plus
 at the text block's bottom-right; a 4:5 full-colour portrait at right with a
 lime halo behind its top-right corner and a lilac ring at its bottom-left. Mobile

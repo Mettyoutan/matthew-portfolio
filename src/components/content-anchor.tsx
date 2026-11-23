@@ -1,11 +1,17 @@
+import type { ReactNode } from "react";
 import type { ContentLink } from "@/content/site";
 
 type ContentAnchorProps = {
   link: ContentLink;
   className?: string;
+  children?: ReactNode;
 };
 
-export function ContentAnchor({ link, className }: ContentAnchorProps) {
+export function ContentAnchor({
+  link,
+  className,
+  children,
+}: ContentAnchorProps) {
   return (
     <a
       href={link.href}
@@ -14,7 +20,7 @@ export function ContentAnchor({ link, className }: ContentAnchorProps) {
         : undefined)}
       className={className}
     >
-      {link.label}
+      {children ?? link.label}
     </a>
   );
 }

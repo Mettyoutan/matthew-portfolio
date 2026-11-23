@@ -58,6 +58,8 @@ administrator controls the DNS record for the subdomain.
   Education, Certifications, GitHub Contributions, Contact.
 - The hero and contact footer are built with the Warm studio direction. About is
   deferred to the next pass but its copy is preserved in the content module.
+- The header carries GitHub, LinkedIn, and email as Social Links. The
+  Availability status is parked and not shown in this pass.
 - Content lives in one typed module (`src/content/site.ts`); components contain
   no copy.
 - Projects require slug, title, summary, problem, stack, outcome, repository URL,
@@ -77,7 +79,7 @@ administrator controls the DNS record for the subdomain.
 - Performance budget: Lighthouse mobile at least 90 across categories, LCP under
   2.5s on a throttled connection, CLS under 0.1.
 - Undecided: which three projects, experience entries, and certification ship
-  first; whether a CV PDF exists; LinkedIn and Instagram URLs.
+  first; whether a CV PDF exists; Instagram URL.
 
 ## Brand Commitments
 
@@ -96,10 +98,12 @@ administrator controls the DNS record for the subdomain.
 - This brief — content scope, accessibility requirements, performance budget,
   and remaining-section requirements.
 - `docs/adr/0002-warm-studio-hero.md` — the visual-world replacement decision.
+- `https://www.linkedin.com/in/matthew-tan-se/` — the LinkedIn profile URL
+  supplied by Matthew.
 - Absent and not to be fabricated: real project case studies, employment
-  history, certifications, CV file, LinkedIn and Instagram URLs, testimonials,
-  metrics, or employer names. Placeholder content may be used during later
-  builds but must be clearly marked and replaced before launch.
+  history, certifications, CV file, Instagram URL, testimonials, metrics, or
+  employer names. Placeholder content may be used during later builds but must
+  be clearly marked and replaced before launch.
 
 ## Product Principles
 

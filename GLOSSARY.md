@@ -11,8 +11,7 @@ tidak ditampilkan sebagai elemen visual.
 _Avoid_: Slide, page, chapter
 
 **Hero**:
-Section 01: headline, kalimat pendukung, aksi, dan potret. Wordmark dan status
-berada di header halaman.
+Section 01: headline, kalimat pendukung, aksi, dan potret. Wordmark berada di header halaman.
 _Avoid_: Landing, header, banner
 
 **Shell**:
@@ -32,6 +31,18 @@ _Avoid_: Icon, ornament, doodle
 **Accent**:
 Warna penekanan untuk elemen kecil; bukan warna teks body.
 _Avoid_: Primary color, brand color
+
+**Social Link**:
+Tautan ke profil profesional atau kanal kontak Matthew: GitHub, LinkedIn, atau email.
+_Avoid_: Social icon, icon link, social button
+
+**Navigation Panel**:
+Daftar Social Link yang dibuka dari tombol menu di header pada layar sempit.
+_Avoid_: Hamburger, drawer, dropdown menu
+
+**Availability**:
+Status ketersediaan Matthew untuk internship. Saat ini tidak ditampilkan di halaman; disimpan untuk Section berikutnya.
+_Avoid_: Open to internships (sebagai nama elemen), status badge
 
 ## Copy
 

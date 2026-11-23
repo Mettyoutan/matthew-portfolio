@@ -1,44 +1,67 @@
 import Link from "next/link";
 import { ContentAnchor } from "@/components/content-anchor";
-import {
-  accessibility,
-  hero,
-  identity,
-  navigation,
-} from "@/content/site";
+import { CloseIcon, MenuIcon, SocialIcon } from "@/components/icons";
+import { accessibility, identity, socials } from "@/content/site";
+
+function SocialLinks({ variant }: { variant: "bar" | "panel" }) {
+  const isBar = variant === "bar";
+
+  return (
+    <ul className={isBar ? "flex items-center gap-3" : "flex flex-col gap-1"}>
+      {socials.map((link) => (
+        <li key={link.href}>
+          <ContentAnchor
+            link={link}
+            className={
+              isBar
+                ? "social-link"
+                : "flex min-h-11 items-center gap-3 rounded-xl px-3 text-ui font-medium text-muted transition-colors hover:bg-surface hover:text-ink"
+            }
+          >
+            <SocialIcon icon={link.icon} className="size-4.5" />
+            <span>{link.label}</span>
+          </ContentAnchor>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function SiteHeader() {
   return (
-    <header className="shell grid grid-cols-[1fr_auto] items-center gap-5 py-6 md:grid-cols-[1fr_auto_1fr] lg:py-8">
-      <Link
-        href="/"
-        aria-label={accessibility.homeLink}
-        className="flex items-center gap-2 justify-self-start font-display text-wordmark font-bold tracking-wordmark transition-opacity hover:opacity-70"
-      >
-        {identity.wordmark}
-        <span aria-hidden="true" className="h-2 w-2 rounded-full bg-lime" />
-      </Link>
+    <header className="shell relative py-6 lg:py-8">
+      <div className="flex min-h-11 items-center justify-between">
+        <Link
+          href="/"
+          aria-label={accessibility.homeLink}
+          className="flex items-center gap-2 font-display text-wordmark font-bold tracking-wordmark transition-opacity hover:opacity-70"
+        >
+          {identity.wordmark}
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-lime" />
+        </Link>
 
-      <nav
-        aria-label={accessibility.navigationLabel}
-        className="hidden items-center gap-7 justify-self-center text-ui font-medium text-muted md:flex"
-      >
-        {navigation.map((link) => (
-          <ContentAnchor
-            key={link.label}
-            link={link}
-            className="transition-colors hover:text-ink"
-          />
-        ))}
-      </nav>
+        <nav
+          aria-label={accessibility.navigationLabel}
+          className="hidden md:block"
+        >
+          <SocialLinks variant="bar" />
+        </nav>
+      </div>
 
-      <p className="flex items-center gap-2 justify-self-end rounded-full border border-ink/20 px-4 py-2 text-meta font-medium">
-        <span
-          aria-hidden="true"
-          className="h-1.5 w-1.5 rounded-full border border-ink/25 bg-lime-strong"
-        />
-        {hero.availability}
-      </p>
+      <details className="group md:hidden">
+        <summary className="absolute right-6 top-6 flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-ink/15 text-ink transition-colors hover:bg-surface [&::-webkit-details-marker]:hidden">
+          <span className="sr-only">{accessibility.menuLabel}</span>
+          <MenuIcon className="size-5 group-open:hidden" />
+          <CloseIcon className="hidden size-5 group-open:block" />
+        </summary>
+
+        <nav
+          aria-label={accessibility.navigationLabel}
+          className="mt-4 rounded-2xl border border-ink/15 bg-paper p-2"
+        >
+          <SocialLinks variant="panel" />
+        </nav>
+      </details>
     </header>
   );
 }

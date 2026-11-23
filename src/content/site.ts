@@ -15,19 +15,42 @@ export const identity = {
 export const links = {
   github: "https://github.com/Mettyoutan",
   githubLabel: "GitHub",
+  linkedin: "https://www.linkedin.com/in/matthew-tan-se/",
+  linkedinLabel: "LinkedIn",
   email: "metiu.tan@gmail.com",
   emailHref: "mailto:metiu.tan@gmail.com",
+  emailLabel: "Email",
 } as const;
 
 export const accessibility = {
   skipLink: "Skip to content",
   homeLink: `${identity.name}, home`,
   navigationLabel: "Primary",
+  menuLabel: "Menu",
 } as const;
 
-export const navigation: ReadonlyArray<ContentLink> = [
-  { label: "Work", href: links.github, external: true },
-  { label: "Contact", href: links.emailHref },
+export type SocialLink = ContentLink & {
+  icon: "github" | "linkedin" | "email";
+};
+
+export const socials: ReadonlyArray<SocialLink> = [
+  {
+    label: links.githubLabel,
+    href: links.github,
+    external: true,
+    icon: "github",
+  },
+  {
+    label: links.linkedinLabel,
+    href: links.linkedin,
+    external: true,
+    icon: "linkedin",
+  },
+  {
+    label: links.emailLabel,
+    href: links.emailHref,
+    icon: "email",
+  },
 ];
 
 const introduction =
@@ -51,7 +74,14 @@ export const hero = {
     width: 672,
     height: 1536,
   },
-  availability: "Open to internships",
+} as const;
+
+/**
+ * Parked: the header no longer carries a status. The copy stays here so a later
+ * Section can restore it without recovering it from git history.
+ */
+export const availability = {
+  label: "Open to internships",
 } as const;
 
 export const meta = {

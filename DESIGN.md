@@ -77,12 +77,17 @@ components:
   wordmark:
     textColor: "{colors.ink}"
     typography: "{typography.wordmark}"
-  availability-badge:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    border: "1px solid rgb(21 24 16 / 0.20)"
+  social-link:
+    backgroundColor: "transparent"
+    textColor: "{colors.muted}"
     rounded: "{rounded.pill}"
-    padding: "0.5rem 1rem"
+    padding: "0 0.875rem"
+    minHeight: "2.75rem"
+  social-link-hover:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    transform: "scale(1.05)"
+    marginInline: "3px"
   primary-action:
     backgroundColor: "{colors.lime}"
     textColor: "{colors.ink}"
@@ -144,7 +149,7 @@ A warm neutral ground with one committed accent and two small chromatic marks.
   It is never body text.
 
 ### Accent
-- **Lime Strong** (`#B8E33B`): primary action hover and the availability dot.
+- **Lime Strong** (`#B8E33B`): primary action hover.
 - **Lilac** (`#A88BFF`): the ring at the portrait's bottom-left corner only.
 - **Blue** (`#3B5BFF`): the plus at the text block's bottom-right corner only.
 
@@ -181,8 +186,7 @@ the way.
 - **Body** (400, 17px mobile / 18px desktop, 1.65): the supporting sentence,
   capped near 47ch.
 - **UI** (500, 15px): navigation and calls to action.
-- **Metadata** (400, 13px): availability badge, footer location, links, and
-  copyright.
+- **Metadata** (400, 13px): footer location, links, and copyright.
 - **Footer wordmark** (700, 16px, -0.02em): the smaller wordmark in the footer.
 
 ### Named Rules
@@ -209,11 +213,11 @@ portrait. At 640px the hero uses 3rem top padding and a 5rem gap before the
 desktop 3.5rem/2.5rem rhythm. The star is 24px on mobile and 32px from 640px; the
 blue plus is desktop-only.
 
-The header is a two-column grid on mobile (wordmark, availability badge) and a
-three-column grid from 768px (wordmark, centred navigation, badge). The nav
-collapses on mobile; there is no hamburger and no hidden destination. The footer
-sits below a 1px ink/10 rule with the wordmark left and location, GitHub, email,
-and copyright right.
+The header is one flex row: wordmark left, Social Links right, adjoined by space
+rather than by a grid. Below 768px the Social Links collapse behind a menu button
+and open a Navigation Panel under the header, which pushes the page down. The
+footer sits below a 1px ink/10 rule with the wordmark left and location, GitHub,
+email, and copyright right.
 
 The header and the active section together fill one viewport from 1024px up; the
 footer sits below the fold. The hero flexes into the height left after the
@@ -238,11 +242,11 @@ surfaces never float: no shadowed cards, glass panels, or blurred decoration.
 
 ## Shapes
 
-The system mixes two soft controls with precise geometry. Calls to action and the
-availability badge are pills. The portrait is a 4:5 plate with a 16px radius. The
-marks are a 32px four-point star, a 48px ring with a 6px lilac border, a 20px
-blue plus, and two small dots (wordmark and availability). There are no cards,
-no nested containers, and no decorative blobs.
+The system mixes two soft controls with precise geometry. Calls to action and
+Social Links are pills. The portrait is a 4:5 plate with a 16px radius. The marks
+are a 32px four-point star, a 48px ring with a 6px lilac border, a 20px blue
+plus, and one small dot (wordmark). There are no cards, no nested containers, and
+no decorative blobs.
 
 ## Components
 
@@ -252,12 +256,34 @@ no nested containers, and no decorative blobs.
 - **Use:** header, main, and footer share it so the composition reads as one page.
 
 ### Site Header
-- **Layout:** wordmark left, nav centred at 768px and up, availability badge
-  right.
-- **Mobile:** wordmark and badge only; navigation is omitted rather than hidden
-  behind a menu.
-- **Links:** Work opens GitHub in a new tab; Contact opens email. Neither label
-  carries a decorative arrow.
+- **Layout:** wordmark left, Social Links right, one flex row on the shared
+  shell. No centred column and no badge.
+- **Desktop:** each Social Link is an icon plus its label, 15px medium, 44px
+  minimum target, quiet at rest.
+- **Mobile:** the links collapse behind a 44px menu button that opens a
+  Navigation Panel under the header. The panel pushes content down instead of
+  covering it.
+- **Links:** GitHub and LinkedIn open in a new tab; Email opens a mailto. No
+  label carries a decorative arrow.
+
+### Social Link
+- **Style:** pill, muted label and icon, transparent at rest, 18px icon, 0.875rem
+  inline padding.
+- **Hover and focus:** the item gains 3px of inline margin on each side and
+  scales to 1.05 over 200ms; neighbours shift about 6px. The surface becomes
+  sage and the label reaches ink.
+- **Reduced motion:** the growth is removed; colour and surface states stay.
+- **Use:** the header's primary links. The style lives in the shared
+  `.social-link` class.
+
+### Navigation Panel
+- **Style:** paper panel with a 1px ink/15 border, 16px radius, and the three
+  Social Links as icon plus label rows.
+- **Behavior:** a native disclosure under the header; it works without
+  JavaScript, pushes the page down, and has no focus trap.
+- **Limits:** it closes on toggle only; choosing a link does not close it.
+  Escape and outside click are not wired, by design, to keep the header
+  server-rendered.
 
 ### Wordmark
 - **Style:** lowercase `matthew`, Bricolage 19px, 700, with a 8px lime dot in
@@ -265,12 +291,6 @@ no nested containers, and no decorative blobs.
 - **Accessible name:** "Matthew Tan, home"; the full name stays in metadata and
   the portrait's alt text.
 - **Use:** header and footer.
-
-### Availability Badge
-- **Style:** 1px ink/20 border, pill, 13px medium, lime-strong dot with a 1px
-  ink/25 edge.
-- **Behavior:** non-interactive status, never a link or button.
-- **Copy:** "Open to internships" until Matthew changes it.
 
 ### Hero
 - **Text block:** lime star, headline, supporting sentence, primary and secondary
@@ -317,9 +337,11 @@ no nested containers, and no decorative blobs.
 There is no entrance animation. Hover and focus transitions are the only motion.
 The calls to action lift 2px over 240ms on an ease-out curve and press 1px down
 on active; the primary deepens to lime-strong, the secondary border darkens, and
-its surface gains sage. Links move from muted to ink, and the wordmark softens
-slightly. The lifts and presses are removed under `prefers-reduced-motion`, while
-colour and shadow states remain.
+its surface gains sage. A Social Link gains 6px of inline size and scales to 1.05
+over 200ms, shifting its neighbours; the effect is anchored to the right edge of
+the shell. Links move from muted to ink, and the wordmark softens slightly. The
+lifts, presses, and growth are removed under `prefers-reduced-motion`, while
+colour and surface states remain.
 
 No marquee, parallax, scroll snap, scroll hijacking, custom cursor, grain, or
 page-load choreography.
@@ -345,6 +367,9 @@ page-load choreography.
   hero has no ink surface, so the paper-on-ink variant is not exercised.
 - **Do** build calls to action from the shared `.action` classes in
   `src/app/globals.css` so depth, hover, and press stay in one place.
+- **Do** build header Social Links from `.social-link` so growth, hover, and
+  reduced motion stay in one place. Panel rows are list rows, not pills, and do
+  not grow.
 - **Do** preserve the 390px and 1440px compositions with no horizontal overflow.
 
 ### Don't:
@@ -355,6 +380,8 @@ page-load choreography.
 - **Don't** add a stack list, BINUS badge, CS sticker, or student label to the
   hero. BINUS appears once, in the supporting sentence.
 - **Don't** add cards, glass, gradient text, or decorative arrows.
+- **Don't** import the dark-glass dock look into the header; the growth motion is
+  borrowed, the theme is not.
 - **Don't** put shadows on content. Raised depth belongs to calls to action.
 - **Don't** add entrance animation or scroll choreography.
 - **Don't** ship placeholder projects, experience, certifications, metrics, or

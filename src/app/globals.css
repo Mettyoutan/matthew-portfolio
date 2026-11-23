@@ -180,6 +180,50 @@
     border-color: color-mix(in oklab, var(--color-ink) 60%, transparent);
   }
 
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    border-radius: 9999px;
+    padding-inline: 0.875rem;
+    color: var(--color-muted);
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      margin 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms ease-out,
+      color 200ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .social-link:hover {
+      margin-inline: 3px;
+      transform: scale(1.05);
+      background-color: var(--color-surface);
+      color: var(--color-ink);
+    }
+  }
+
+  .social-link:focus-visible {
+    margin-inline: 3px;
+    transform: scale(1.05);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .social-link,
+    .social-link:hover,
+    .social-link:focus-visible {
+      margin-inline: 0;
+      transform: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .action,
     .action:hover,
