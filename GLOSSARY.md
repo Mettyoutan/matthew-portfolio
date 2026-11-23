@@ -32,3 +32,17 @@ _Avoid_: Icon, ornament, doodle
 **Accent**:
 Warna penekanan untuk elemen kecil; bukan warna teks body.
 _Avoid_: Primary color, brand color
+
+## Copy
+
+**Works**:
+Software yang sampai ke penggunaan nyata dan menyelesaikan masalahnya; bukan sekadar berjalan tanpa error atau terlihat bagus di demo.
+_Avoid_: Runs, compiles, demo-ready
+
+**Creative**:
+Cara bekerja — design judgement yang dipakai saat membangun — bukan label jabatan atau klaim di Hero.
+_Avoid_: Creative developer (sebagai label), creative work
+
+**In the making**:
+Status Matthew sebagai mahasiswa yang sedang tumbuh menjadi full-stack developer; menahan klaim sudah bekerja secara profesional.
+_Avoid_: Aspiring, junior, full-stack developer (tanpa kualifikasi)

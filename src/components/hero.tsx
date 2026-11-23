@@ -6,7 +6,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="grid items-center gap-16 pt-8 sm:gap-20 sm:pt-12 lg:grid-cols-12 lg:gap-10 lg:pt-14"
+      className="grid items-center gap-16 pt-8 sm:gap-20 sm:pt-12 lg:flex-1 lg:grid-cols-12 lg:gap-10 lg:pt-14"
     >
       <div className="relative lg:col-span-7">
         <div className="mb-5 flex sm:absolute sm:-left-6 sm:top-3 sm:mb-0">
@@ -37,11 +37,11 @@ export function Hero() {
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <ContentAnchor
             link={hero.primaryAction}
-            className="inline-flex items-center justify-center rounded-full bg-lime px-6 py-3.5 text-ui font-semibold text-ink transition-colors hover:bg-lime-strong"
+            className="action action-primary"
           />
           <ContentAnchor
             link={hero.secondaryAction}
-            className="inline-flex items-center justify-center rounded-full border border-ink/25 px-6 py-3.5 text-ui font-semibold transition-colors hover:border-ink"
+            className="action action-secondary"
           />
         </div>
 
@@ -60,7 +60,7 @@ export function Hero() {
         </svg>
       </div>
 
-      <div className="relative mx-auto w-full max-w-portrait lg:col-span-5 lg:max-w-none">
+      <div className="relative mx-auto w-full max-w-portrait lg:col-span-5 lg:w-[min(100%,48svh,470px)] lg:max-w-none">
         <div
           aria-hidden="true"
           className="absolute -right-6 -top-8 h-56 w-56 rounded-full bg-lime sm:-right-8 sm:h-72 sm:w-72"

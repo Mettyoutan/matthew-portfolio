@@ -7,7 +7,7 @@ export type ContentLink = {
 export const identity = {
   name: "Matthew Tan",
   wordmark: "matthew",
-  role: "Designer and full-stack developer",
+  role: "Full-stack developer in the making",
   location: "Jakarta, Indonesia",
   year: "2026",
 } as const;
@@ -31,10 +31,10 @@ export const navigation: ReadonlyArray<ContentLink> = [
 ];
 
 const introduction =
-  "I’m Matthew, a designer and full-stack developer in Jakarta, currently studying Computer Science at BINUS. I design and build web and mobile apps, from the first sketch to production.";
+  "I’m Matthew, a full-stack developer in the making, currently studying Computer Science at BINUS in Jakarta. I design and build web and mobile apps that work, from first sketch to production in the cloud.";
 
 export const hero = {
-  headline: "Software that works, and explains itself.",
+  headline: "I like the part after the idea.",
   introduction,
   primaryAction: {
     label: "See my work",

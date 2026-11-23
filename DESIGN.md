@@ -1,6 +1,6 @@
 ---
 name: Matthew Tan — Portfolio
-description: A warm, type-led studio introduction for a designer and full-stack developer.
+description: A warm, type-led studio introduction for a full-stack developer in the making.
 colors:
   paper: "#F3F5EF"
   ink: "#151810"
@@ -91,7 +91,7 @@ components:
   primary-action-hover:
     backgroundColor: "{colors.lime-strong}"
   secondary-action:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     border: "1px solid rgb(21 24 16 / 0.25)"
     rounded: "{rounded.pill}"
@@ -215,18 +215,26 @@ collapses on mobile; there is no hamburger and no hidden destination. The footer
 sits below a 1px ink/10 rule with the wordmark left and location, GitHub, email,
 and copyright right.
 
-No section uses snap, sticky rails, or forced viewport heights. The page scrolls
-naturally.
+The header and the active section together fill one viewport from 1024px up; the
+footer sits below the fold. The hero flexes into the height left after the
+header, and the 4:5 portrait is capped at 60svh tall (470×588 maximum) so the
+section never overflows. At 1440×900 the portrait plate renders 432×540. On
+mobile the hero may grow beyond one viewport. Later sections follow the same
+rule with `min-height: 100svh`; no section uses snap or sticky rails, and the
+header scrolls away.
 
 ## Elevation & Depth
 
-There are no shadows. Depth comes from layering: the lime halo sits behind the
-portrait, the lilac ring overlaps its bottom-left corner, and the blue plus sits
-in the text block. A 1px rule separates the footer. The portrait has no border
-and no shadow, only a 16px radius and a soft surface while it loads.
+Depth belongs to the two calls to action and is built from their own material: a
+1px sheen on the top edge, a darker rim inside the bottom edge, a short contact
+shadow, and a soft cast. The primary reads as a soft lime key; the secondary as a
+paper pill that gains a sage surface on hover. Both lift 2px on hover and press
+1px into the page when clicked. Everything else stays flat: the portrait has no
+border and no shadow, the marks layer without blur, and a 1px rule separates the
+footer.
 
-**The Flat Paper Rule.** Elevation is not a material here. Use a 1px rule or a
-layer of colour; never a shadow, glass panel, or floating card.
+**The Raised Action Rule.** Shadows stay inside the two calls to action. Content
+surfaces never float: no shadowed cards, glass panels, or blurred decoration.
 
 ## Shapes
 
@@ -275,12 +283,16 @@ no nested containers, and no decorative blobs.
 
 ### Primary Action
 - **Style:** lime pill, ink label, 15px semibold, 0.875rem by 1.5rem padding.
-- **Hover:** lime-strong fill.
+- **Depth:** 1px white sheen, 3px ink/12 inset rim, contact shadow, and a soft
+  cast.
+- **Hover:** lifts 2px, deepens to lime-strong, and widens the cast.
+- **Active:** presses 1px down and compresses the shadow.
 - **Focus:** 2px ink outline at 3px offset.
 
 ### Secondary Action
-- **Style:** transparent pill with a 1px ink/25 border.
-- **Hover:** border darkens to ink.
+- **Style:** paper pill with a 1px ink/25 border and a 1px ink/5 inset rim.
+- **Hover:** lifts 2px, border darkens to ink/50, and the surface becomes sage.
+- **Active:** presses 1px down; border reaches ink/60.
 - **Use:** email contact.
 
 ### Portrait
@@ -302,10 +314,12 @@ no nested containers, and no decorative blobs.
 
 ## Motion
 
-There is no entrance animation. Hover and focus transitions are the only motion:
-the primary action deepens to lime-strong, the secondary border darkens, links
-move from muted to ink, and the wordmark softens slightly. All transitions are
-short and disabled under `prefers-reduced-motion`.
+There is no entrance animation. Hover and focus transitions are the only motion.
+The calls to action lift 2px over 240ms on an ease-out curve and press 1px down
+on active; the primary deepens to lime-strong, the secondary border darkens, and
+its surface gains sage. Links move from muted to ink, and the wordmark softens
+slightly. The lifts and presses are removed under `prefers-reduced-motion`, while
+colour and shadow states remain.
 
 No marquee, parallax, scroll snap, scroll hijacking, custom cursor, grain, or
 page-load choreography.
@@ -329,6 +343,8 @@ page-load choreography.
 - **Do** keep the supporting sentence near 47ch and the headline near 13ch.
 - **Do** keep a 2px ink focus ring on every interactive control. The shipped
   hero has no ink surface, so the paper-on-ink variant is not exercised.
+- **Do** build calls to action from the shared `.action` classes in
+  `src/app/globals.css` so depth, hover, and press stay in one place.
 - **Do** preserve the 390px and 1440px compositions with no horizontal overflow.
 
 ### Don't:
@@ -338,7 +354,8 @@ page-load choreography.
 - **Don't** spread lilac or blue beyond the ring and plus.
 - **Don't** add a stack list, BINUS badge, CS sticker, or student label to the
   hero. BINUS appears once, in the supporting sentence.
-- **Don't** add cards, shadows, glass, gradient text, or decorative arrows.
+- **Don't** add cards, glass, gradient text, or decorative arrows.
+- **Don't** put shadows on content. Raised depth belongs to calls to action.
 - **Don't** add entrance animation or scroll choreography.
 - **Don't** ship placeholder projects, experience, certifications, metrics, or
   testimonials.

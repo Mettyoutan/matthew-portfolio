@@ -81,8 +81,8 @@ administrator controls the DNS record for the subdomain.
 
 ## Brand Commitments
 
-- Name: Matthew. Public identity as a designer and full-stack developer in
-  Jakarta, currently studying Computer Science at BINUS.
+- Name: Matthew. Public identity as a full-stack developer in the making, based
+  in Jakarta, currently studying Computer Science at BINUS.
 - The site speaks in first person, plainly, without inflated claims.
 - Visual world: Warm studio. Sage paper, ink, lime, Bricolage Grotesque, Onest,
   and a type-led split hero with a full-colour portrait. The old Issued Drawing

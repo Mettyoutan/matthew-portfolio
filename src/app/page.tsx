@@ -19,13 +19,13 @@ export default function Home() {
         <main
           id="main"
           tabIndex={-1}
-          className="shell flex-1 focus:outline-none"
+          className="shell flex flex-1 flex-col focus:outline-none"
         >
           <Hero />
         </main>
-
-        <SiteFooter />
       </div>
+
+      <SiteFooter />
     </>
   );
 }
