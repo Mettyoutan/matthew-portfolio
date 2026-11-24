@@ -20,15 +20,6 @@ export type SectionLink = {
   href: string;
 };
 
-export type RailItem = SectionLink & {
-  description: string;
-  icon: "work" | "about" | "contact";
-};
-
-export type RailQuote = {
-  text: string;
-};
-
 export type Project = {
   slug: string;
   title: string;
@@ -46,7 +37,7 @@ export type ToolkitGroup = {
   items: readonly string[];
 };
 
-export type BackgroundItem = {
+export type NowItem = {
   organisation: string;
   role: string;
   period: string;
@@ -74,19 +65,17 @@ export const accessibility = {
   skipLink: "Skip to content",
   homeLink: `${identity.name}, home`,
   navigationLabel: "Primary",
-  sectionIndexLabel: "Page sections",
   menuLabel: "Menu",
 } as const;
 
 export const labels = {
-  toolkit: "Toolkit",
-  background: "Background",
+  toolkitIndex: "Toolkit Index",
+  now: "Now",
   problem: "Problem",
   outcome: "Outcome",
   repository: "Repository",
   liveDemo: "Live demo",
   email: "Email",
-  explore: "Explore",
 } as const;
 
 export const socials: ReadonlyArray<SocialLink> = [
@@ -119,8 +108,8 @@ const introduction =
   "I’m a full-stack developer in the making, designing and building web and mobile apps from first sketch to production — currently studying Computer Science at BINUS, Jakarta.";
 
 export const hero = {
-  headline: "I like the part after the idea.",
-  introduction,
+  headline: ["look up.", "stay curious."],
+  whisper: "full-stack developer in the making — sketch to production.",
   primaryAction: {
     label: "See the work",
     href: "#work",
@@ -130,38 +119,12 @@ export const hero = {
     href: "#contact",
   } satisfies ContentLink,
   illustration: {
-    src: "/hero-field.jpg",
+    src: "/hero-field.webp",
     alt: "Illustration of Matthew lying on a grassy hill with a laptop, under a wide blue sky.",
-    width: 1376,
-    height: 768,
+    width: 2752,
+    height: 1536,
   } satisfies ImageAsset,
 } as const;
-
-export const rail: {
-  items: ReadonlyArray<RailItem>;
-  quote?: RailQuote;
-} = {
-  items: [
-    {
-      label: "Work",
-      description: "Selected projects, with the problem and the outcome.",
-      href: "#work",
-      icon: "work",
-    },
-    {
-      label: "About",
-      description: "How I work, what I know, and where I study.",
-      href: "#about",
-      icon: "about",
-    },
-    {
-      label: "Contact",
-      description: "Email, GitHub, and LinkedIn.",
-      href: "#contact",
-      icon: "contact",
-    },
-  ],
-};
 
 export const work: {
   heading: string;
@@ -241,11 +204,12 @@ export const work: {
 export const hasWork = work.projects.length > 0;
 
 export const about = {
-  heading: "About.",
-  bio: [
-    "I study Computer Science at BINUS and build full-stack systems in TypeScript and Java. I care about code that is understandable six months later, not just code that runs today.",
-    "I work in small, deliberate passes: define the problem, build the smallest system that solves it, then write down what changed. This site is one of those passes.",
-  ],
+  heading: "The part before the code.",
+  bio: "I study Computer Science at BINUS. Most of my work is figuring out what the problem actually is, then sketching the smallest shape that could solve it. After that, I try to leave the code readable for whoever opens it six months later.",
+  action: {
+    label: "Get in touch",
+    href: "#contact",
+  } satisfies ContentLink,
   toolkits: [
     {
       label: "Languages",
@@ -260,13 +224,11 @@ export const about = {
       items: ["PostgreSQL", "Prisma", "Redis", "Docker", "Git"],
     },
   ] satisfies ReadonlyArray<ToolkitGroup>,
-  background: [
-    {
-      organisation: "BINUS University",
-      role: "Computer Science",
-      period: "Present",
-    },
-  ] satisfies ReadonlyArray<BackgroundItem>,
+  now: {
+    organisation: "BINUS University",
+    role: "Computer Science",
+    period: "Present",
+  } satisfies NowItem,
 } as const;
 
 export const contact = {

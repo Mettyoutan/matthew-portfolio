@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { RailItem, SocialLink } from "@/content/site";
+import type { SocialLink } from "@/content/site";
 
 type IconProps = {
   className?: string;
@@ -104,55 +104,10 @@ export function ArrowIcon({ className }: IconProps) {
   );
 }
 
-export function WorkIcon({ className }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-    >
-      <path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z" />
-      <path d="m4 12 8 4.5 8-4.5" />
-      <path d="m4 16.5 8 4.5 8-4.5" />
-    </svg>
-  );
-}
-
-export function AboutIcon({ className }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-    >
-      <circle cx="12" cy="8" r="3.2" />
-      <path d="M5.5 20c.7-3.4 3.2-5.3 6.5-5.3s5.8 1.9 6.5 5.3" />
-    </svg>
-  );
-}
-
 const socialIcons: Record<SocialLink["icon"], ComponentType<IconProps>> = {
   github: GitHubIcon,
   linkedin: LinkedInIcon,
   email: EmailIcon,
-};
-
-const railIcons: Record<RailItem["icon"], ComponentType<IconProps>> = {
-  work: WorkIcon,
-  about: AboutIcon,
-  contact: EmailIcon,
 };
 
 export function SocialIcon({
@@ -160,15 +115,6 @@ export function SocialIcon({
   className,
 }: IconProps & { icon: SocialLink["icon"] }) {
   const Icon = socialIcons[icon];
-
-  return <Icon className={className} />;
-}
-
-export function RailIcon({
-  icon,
-  className,
-}: IconProps & { icon: RailItem["icon"] }) {
-  const Icon = railIcons[icon];
 
   return <Icon className={className} />;
 }

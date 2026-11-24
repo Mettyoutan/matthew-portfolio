@@ -11,13 +11,14 @@
   --color-rail: #eadcc4;
   --color-sky: #2f6278;
   --color-cream: #f7efdf;
+  --color-haze: #244655;
+  --color-whisper: #b7c6c8;
 
-  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-special-gothic), ui-sans-serif, system-ui, sans-serif;
+  --font-poster: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-caveat), ui-serif, Georgia, serif;
 
-  --text-display: clamp(3.25rem, 7.5vw, 7.5rem);
-  --text-display--line-height: 0.9;
   --text-h2: clamp(2.25rem, 4.4vw, 3.75rem);
   --text-h2--line-height: 1;
   --text-h3: clamp(1.5rem, 2.4vw, 1.875rem);
@@ -36,18 +37,16 @@
   --text-wordmark--line-height: 1;
   --text-wordmark-sm: 16px;
   --text-wordmark-sm--line-height: 1;
-  --text-quote: 20px;
-  --text-quote--line-height: 1.45;
 
-  --tracking-display: -0.04em;
   --tracking-h2: -0.03em;
   --tracking-h3: -0.02em;
   --tracking-wordmark: -0.02em;
   --tracking-label: 0.16em;
 
-  --container-display: 10ch;
-  --container-hero: 38ch;
-  --container-hero-block: 40rem;
+  --container-display: 54rem;
+  --container-hero: 32rem;
+  --container-hero-block: 54rem;
+  --container-whisper: 18.5rem;
   --container-contact: 12ch;
   --container-copy: 47ch;
 }
@@ -126,6 +125,34 @@
     transition: color 150ms ease-out;
   }
 
+  .whisper {
+    font-family: var(--font-accent);
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    color: var(--color-whisper);
+  }
+
+  .hero-title {
+    font-family: var(--font-poster);
+    font-size: clamp(3.25rem, 16.4vw, 4rem);
+    font-weight: 600;
+    font-stretch: 78.5%;
+    line-height: 0.714;
+    letter-spacing: -0.031em;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: clamp(6.25rem, 9.72vw, 8.75rem);
+      line-height: 0.786;
+    }
+
+    .whisper {
+      color: color-mix(in oklab, var(--color-ink) 65%, transparent);
+    }
+  }
+
   .text-link {
     display: inline-flex;
     align-items: center;
@@ -134,12 +161,16 @@
     font-size: var(--text-ui);
     line-height: var(--text-ui--line-height);
     font-weight: 500;
+    text-decoration: none;
+    transition: color 150ms ease-out;
+  }
+
+  .text-link > span {
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-decoration-color: color-mix(in oklab, var(--color-ochre) 85%, transparent);
-    transition:
-      color 150ms ease-out,
-      text-decoration-color 150ms ease-out;
+    text-decoration-color: var(--color-ochre);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 150ms ease-out;
   }
 
   .text-link svg {
@@ -147,7 +178,7 @@
   }
 
   @media (hover: hover) {
-    .text-link:hover {
+    .text-link:hover > span {
       text-decoration-color: currentColor;
     }
 

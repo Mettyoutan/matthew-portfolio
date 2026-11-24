@@ -12,7 +12,7 @@ export function Work() {
     <section
       id="work"
       aria-labelledby="work-title"
-      className="scroll-mt-6 py-24 lg:py-32"
+      className="relative z-10 scroll-mt-6 rounded-t-3xl bg-paper pt-20 pb-24 lg:pt-24 lg:pb-32"
     >
       <div className="shell">
         <div className="grid gap-6 lg:grid-cols-12">

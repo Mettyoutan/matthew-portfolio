@@ -1,24 +1,37 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Fraunces, Onest } from "next/font/google";
+import { Archivo, Caveat, Inter, Special_Gothic } from "next/font/google";
 import { meta } from "@/content/site";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const specialGothic = Special_Gothic({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  weight: "700",
+  variable: "--font-special-gothic",
+  display: "swap",
+  // Next's precomputed fallback metrics don't include Special Gothic yet.
+  // Without this, Next logs "Failed to find font override values" on every
+  // compile and skips the fallback anyway. Keep Arial as the plain fallback.
+  adjustFontFallback: false,
+  fallback: ["Arial"],
+});
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: "variable",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const onest = Onest({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-onest",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const caveat = Caveat({
   subsets: ["latin"],
-  style: ["italic"],
-  variable: "--font-fraunces",
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -52,7 +65,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${onest.variable} ${fraunces.variable}`}
+      className={`${specialGothic.variable} ${archivo.variable} ${inter.variable} ${caveat.variable}`}
     >
       <body>{children}</body>
     </html>

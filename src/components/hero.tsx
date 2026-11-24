@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ContentAnchor } from "@/components/content-anchor";
 import { ArrowIcon } from "@/components/icons";
-import { SectionRail } from "@/components/section-rail";
 import { hasWork, hero, links } from "@/content/site";
 
 export function Hero() {
@@ -20,33 +19,38 @@ export function Hero() {
     >
       <div className="relative flex flex-1 flex-col lg:overflow-hidden">
         <div className="relative z-10 flex flex-1 flex-col bg-sky lg:bg-transparent">
-          <div className="shell flex flex-1 flex-col justify-center pb-12 pt-28 sm:pt-32 lg:pb-20 lg:pt-36">
+          <div className="shell flex flex-1 flex-col justify-center pb-12 pt-28 sm:pt-32 lg:pb-32 lg:pt-30">
             <div className="max-w-hero-block">
               <h1
                 id="hero-title"
-                className="max-w-display text-balance font-display text-display font-bold tracking-display text-cream"
+                className="hero-title max-w-display text-cream"
               >
-                {hero.headline}
+                {hero.headline.map((line, index) => (
+                  <span key={line} className="block">
+                    {line}
+                    {index < hero.headline.length - 1 ? " " : null}
+                  </span>
+                ))}
               </h1>
 
-              <p className="mt-6 max-w-hero font-serif text-body-lg italic text-cream/90">
-                {hero.introduction}
+              <p className="whisper mt-6 max-w-hero lg:mt-8 lg:min-h-15 lg:max-w-whisper">
+                {hero.whisper}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-1">
+              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-1 lg:mt-12">
                 <ContentAnchor
                   link={primaryAction}
-                  className="text-link text-cream"
+                  className="text-link text-label uppercase tracking-label text-cream"
                 >
                   <span>{primaryAction.label}</span>
-                  <ArrowIcon className="size-4" />
+                  <ArrowIcon className="size-3.5" />
                 </ContentAnchor>
                 <ContentAnchor
                   link={hero.secondaryAction}
-                  className="text-link text-cream"
+                  className="text-link text-label uppercase tracking-label text-cream"
                 >
                   <span>{hero.secondaryAction.label}</span>
-                  <ArrowIcon className="size-4" />
+                  <ArrowIcon className="size-3.5" />
                 </ContentAnchor>
               </div>
             </div>
@@ -60,21 +64,20 @@ export function Hero() {
             width={hero.illustration.width}
             height={hero.illustration.height}
             priority
+            quality={90}
             sizes="100vw"
             className="h-full w-full object-cover object-[80%_50%] lg:object-center"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 hidden h-48 bg-linear-to-b from-dusk/60 to-transparent lg:block"
+            className="absolute inset-x-0 top-0 hidden h-48 bg-linear-to-b from-dusk/40 to-dusk/0 lg:block"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-y-0 left-0 hidden w-2/3 bg-linear-to-r from-dusk/90 via-sky/50 to-transparent lg:block"
+            className="absolute inset-y-0 left-0 hidden w-2/3 bg-linear-to-r from-haze/40 via-sky/30 to-sky/0 lg:block"
           />
         </div>
       </div>
-
-      <SectionRail />
     </section>
   );
 }

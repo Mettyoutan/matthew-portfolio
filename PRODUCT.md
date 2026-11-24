@@ -57,15 +57,16 @@ administrator controls the DNS record for the subdomain.
 
 ## Capabilities and Constraints
 
-- One static page with four sections: Hero, Work, About, and Contact. Skills and
-  background live inside About; Certifications and GitHub Contributions are out
-  of scope for this pass.
+- One static page with four sections: Hero, Work, About, and Contact. The
+  toolkit and current education live inside About; Certifications and GitHub
+  Contributions are out of scope for this pass.
 - The Hero uses the illustrated character at work on a grassy hill. The portrait
   is removed from the shipped bundle; the source photo stays private in assets.
 - Work presents three real projects, each with problem, stack, outcome, a local
   16:10 cover, and a repository URL.
-- About contains a short first-person bio, a compact toolkit with three plain
-  groups, and a background block for education and any experience.
+- About contains a thesis heading, one short first-person bio, and a Toolkit
+  Index with three plain toolkit groups and a Now entry for current education.
+  There is no separate background block.
 - Contact is a dusk panel with email, GitHub, and LinkedIn; the footer shares the
   panel.
 - The header carries Work, About, and Contact. Social links live in Contact and
@@ -75,23 +76,24 @@ administrator controls the DNS record for the subdomain.
 - Project entries require slug, title, summary, problem, stack, outcome,
   repository URL, optional demo URL, and an image with alt text. The build fails
   on invalid content; TypeScript is the validation seam.
-- Images are local: the hero illustration is 1376×768, project covers are 16:10,
-  and every image has alt text. No remote image URLs.
-- The hero illustration is 1376×768; it is acceptable on a 1x display and soft
-  on a 2x display. A larger export is desirable but not blocking.
+- Images are local: the hero illustration is 2752×1536 webp, project covers are
+  16:10, and every image has alt text. No remote image URLs.
+- The hero is served from a 2752×1536 webp derived from a 3x Upscayl export.
+  Replace it when a native high-resolution render exists.
 - Small cream text over the illustration requires same-hue scrims; the pale
-  horizon does not pass AA on its own.
-- The mobile hero uses a solid deep-sky text panel, a 4:3 image band, and the
-  stacked rail; the desktop hero uses the image behind the text and the rail
-  below.
+  horizon does not pass AA on its own. The current lighter scrim is an
+  owner-approved exception to AA for the hero text (ADR-0005). The whisper is
+  24px and switches to ink at 65% on desktop (ADR-0006).
+- The mobile hero uses a solid deep-sky text panel and a 4:3 image band; the
+  desktop hero uses the image behind the text. The illustration fills the full
+  first viewport; the Work section starts at its bottom edge without overlap.
 - No client components: the mobile menu is a native disclosure and the page is
   statically rendered. No new dependencies.
 - English copy. Code, identifiers, and comments in English; conversations with
   Matthew in Indonesian.
 - Performance budget: Lighthouse mobile at least 90 across categories, LCP under
   2.5s on a throttled connection, CLS under 0.1.
-- Undecided: real project screenshots, a rail quote, a 2x hero export, a CV PDF,
-  and an Instagram URL.
+- Undecided: real project screenshots, a CV PDF, and an Instagram URL.
 
 ## Brand Commitments
 
@@ -99,19 +101,27 @@ administrator controls the DNS record for the subdomain.
   in Jakarta, currently studying Computer Science at BINUS.
 - The site speaks in first person, plainly, without inflated claims.
 - Visual world: Open Sky. Warm paper, deep ink, sun ochre, olive, dusk, and the
-  illustration's blue. Bricolage Grotesque display, Onest body, Fraunces Italic
-  accent. A full-bleed illustrated hero, a cream section rail, no portrait, no
-  raised buttons, no entrance animation.
-- The reference's copy, journal sections, and four-column mobile rail are not
-  copied.
+  illustration's blue. Archivo condensed hero, Special Gothic 700 section
+  display, Inter body, Caveat whisper. A full-bleed illustrated hero, a paper
+  Work section, a cream Toolkit Index inside About, no portrait, no raised
+  buttons, no entrance animation.
+- The reference's journal sections, copy, quote, and hand-drawn icons are not
+  copied. The four-column index grammar is reused inside About as the Toolkit
+  Index, which holds real content, not navigation. The hero line "look up. stay
+  curious." is adopted by owner decision (ADR-0005).
 
 ## Evidence on Hand
 
 - `assets/my-portfolio-hero-section-image.jpeg` — the supplied hero illustration
-  and character. The shipped copy is `public/hero-field.jpg`.
+  and character. The shipped copy is `public/hero-field.webp`, upscaled from the
+  supplied source.
 - GitHub issue #4 — the Open Sky spec, four-section scope, and this pass's
   acceptance criteria.
+- GitHub issue #5 — the About spec, thesis bio, and Toolkit Index acceptance
+  criteria.
 - `docs/adr/0003-open-sky.md` — the visual-world replacement decision.
+- `docs/adr/0004-hero-reframe.md` — the Section Rail retirement and type system.
+- `docs/adr/0007-about-toolkit-index.md` — the Toolkit Index decision.
 - `https://github.com/Mettyoutan/techgadget-ecommerce-backend` — TechGadget.
 - `https://github.com/Mettyoutan/wassist` — Wassist.
 - `https://github.com/Mettyoutan/rentara__car-rental-app` — Rentara.
@@ -140,3 +150,8 @@ skip link, visible focus states, descriptive link text, non-empty alt text for
 every image, AA contrast for all text, reduced-motion support, decorative icons
 hidden from assistive technology, no horizontal scrolling at 200% zoom, and full
 content access without JavaScript.
+
+Known exception: the lighter hero scrim of 2026 leaves cream hero text at roughly
+2.3–4.1:1 and the desktop ink whisper at about 3.2:1. Matthew chose the
+composition after the measurements were shown; ADR-0005 and ADR-0006 record the
+tradeoffs. Every surface outside the hero still targets AA.

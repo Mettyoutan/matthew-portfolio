@@ -1,8 +1,11 @@
 # Open Sky, bukan Warm studio
 
-Status: accepted
+Status: accepted; di-amendemen sebagian oleh [ADR-0004](0004-hero-reframe.md)
 
 Menggantikan [ADR-0002](0002-warm-studio-hero.md).
+
+Di-amendemen oleh [ADR-0004](0004-hero-reframe.md): Section Rail dihapus dan
+type system diganti. Dunia Open Sky dan paletnya tetap.
 
 ## Konteks
 

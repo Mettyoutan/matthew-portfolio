@@ -11,9 +11,13 @@ About, dan Contact.
 _Avoid_: Slide, page, chapter
 
 **Hero**:
-Section 01: headline, kalimat pendukung, aksi, dan Section Rail. Tidak ada
-portrait.
+Section 01: headline, Whisper, dan aksi. Tidak ada portrait.
 _Avoid_: Landing, header, banner
+
+**Whisper**:
+Satu kalimat pendukung di bawah headline Hero, diset Caveat 24px dengan warna
+whisper. Bukan body copy, bukan tagline.
+_Avoid_: Subtitle, caption, intro
 
 **Character**:
 Ilustrasi Matthew sebagai pemuda yang bekerja di laptop di atas bukit. Pengganti
@@ -23,16 +27,6 @@ _Avoid_: Avatar, mascot, photo
 **Hero Field**:
 Bidang ilustrasi penuh di Hero: langit, bukit, dan Character.
 _Avoid_: Background, banner, wallpaper
-
-**Section Rail**:
-Indeks cream di bawah Hero: Work, About, Contact, dan kutipan opsional. Bukan
-footer, bukan grid kartu, bukan navigasi utama.
-_Avoid_: Card grid, footer, nav
-
-**Rail Icon**:
-Ikon garis 24px di Section Rail. Dekoratif dan disembunyikan dari assistive
-technology.
-_Avoid_: Mark, badge, glyph
 
 **Shell**:
 Lebar maksimum 1240px dengan gutter bersama yang dipakai header, teks Hero,
@@ -56,6 +50,16 @@ _Avoid_: Social icon, icon link, social button
 **Navigation Panel**:
 Daftar tautan Section yang dibuka dari tombol menu di header pada layar sempit.
 _Avoid_: Hamburger, drawer, dropdown menu
+
+**Toolkit Index**:
+Empat kolom ringkas di dalam About — Languages, Frameworks, Tools, dan Now —
+dipisahkan hairline. Index konten, bukan navigasi dan bukan Section Rail.
+_Avoid_: Section Rail, Toolkit rail, skills grid, tech stack table
+
+**Now**:
+Kolom keempat Toolkit Index: pendidikan yang sedang berjalan (BINUS University,
+Computer Science). Bukan Experience, bukan CV.
+_Avoid_: Background, current role, timeline
 
 ## Copy
 
