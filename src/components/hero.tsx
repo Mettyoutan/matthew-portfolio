@@ -68,6 +68,25 @@ export function Hero() {
             sizes="100vw"
             className="h-full w-full object-cover object-[80%_50%] lg:object-center"
           />
+          <video
+            aria-hidden="true"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={hero.video.poster}
+            className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-center lg:motion-safe:block"
+          >
+            {hero.video.sources.map((source) => (
+              <source
+                key={source.src}
+                src={source.src}
+                type={source.type}
+                media="(min-width: 1024px) and (prefers-reduced-motion: no-preference)"
+              />
+            ))}
+          </video>
           <div
             aria-hidden="true"
             className="absolute inset-x-0 top-0 hidden h-48 bg-linear-to-b from-dusk/40 to-dusk/0 lg:block"

@@ -11,6 +11,16 @@ export type ImageAsset = {
   height: number;
 };
 
+export type VideoSource = {
+  src: string;
+  type: string;
+};
+
+export type VideoAsset = {
+  poster: string;
+  sources: ReadonlyArray<VideoSource>;
+};
+
 export type SocialLink = ContentLink & {
   icon: "github" | "linkedin" | "email";
 };
@@ -124,6 +134,13 @@ export const hero = {
     width: 2752,
     height: 1536,
   } satisfies ImageAsset,
+  video: {
+    poster: "/hero-field.webp",
+    sources: [
+      { src: "/hero-field-loop.webm", type: "video/webm" },
+      { src: "/hero-field-loop.mp4", type: "video/mp4" },
+    ],
+  } satisfies VideoAsset,
 } as const;
 
 export const work: {

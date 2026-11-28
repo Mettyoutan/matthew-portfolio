@@ -80,6 +80,10 @@ administrator controls the DNS record for the subdomain.
   16:10, and every image has alt text. No remote image URLs.
 - The hero is served from a 2752×1536 webp derived from a 3x Upscayl export.
   Replace it when a native high-resolution render exists.
+- On desktop (`>= 1024px`) with `prefers-reduced-motion: no-preference`, the Hero
+  Field layers a pre-rendered 15-second seamless `<video>` loop
+  (`public/hero-field-loop.webm` and `.mp4`) over `hero-field.webp` as its
+  poster; mobile and reduced-motion keep the static illustration (ADR-0008).
 - Small cream text over the illustration requires same-hue scrims; the pale
   horizon does not pass AA on its own. The current lighter scrim is an
   owner-approved exception to AA for the hero text (ADR-0005). The whisper is
@@ -119,9 +123,12 @@ administrator controls the DNS record for the subdomain.
   acceptance criteria.
 - GitHub issue #5 — the About spec, thesis bio, and Toolkit Index acceptance
   criteria.
+- GitHub issue #6 — the desktop Hero Field 15-second seamless video loop spec.
 - `docs/adr/0003-open-sky.md` — the visual-world replacement decision.
 - `docs/adr/0004-hero-reframe.md` — the Section Rail retirement and type system.
 - `docs/adr/0007-about-toolkit-index.md` — the Toolkit Index decision.
+- `docs/adr/0008-hero-field-loop.md` — the desktop pre-rendered Hero Field loop
+  decision.
 - `https://github.com/Mettyoutan/techgadget-ecommerce-backend` — TechGadget.
 - `https://github.com/Mettyoutan/wassist` — Wassist.
 - `https://github.com/Mettyoutan/rentara__car-rental-app` — Rentara.
