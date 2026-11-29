@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import { Archivo, Caveat, Inter, Special_Gothic } from "next/font/google";
+import {
+  Archivo,
+  Bricolage_Grotesque,
+  Courier_Prime,
+  La_Belle_Aurore,
+  Onest,
+} from "next/font/google";
+import { MotionProvider } from "@/components/motion-provider";
 import { meta } from "@/content/site";
 import "./globals.css";
-
-const specialGothic = Special_Gothic({
-  subsets: ["latin"],
-  weight: "700",
-  variable: "--font-special-gothic",
-  display: "swap",
-  // Next's precomputed fallback metrics don't include Special Gothic yet.
-  // Without this, Next logs "Failed to find font override values" on every
-  // compile and skips the fallback anyway. Keep Arial as the plain fallback.
-  adjustFontFallback: false,
-  fallback: ["Arial"],
-});
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -23,15 +18,31 @@ const archivo = Archivo({
   display: "swap",
 });
 
-const inter = Inter({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: "variable",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-const caveat = Caveat({
+const onest = Onest({
   subsets: ["latin"],
-  variable: "--font-caveat",
+  weight: "variable",
+  variable: "--font-onest",
+  display: "swap",
+});
+
+const courierPrime = Courier_Prime({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-courier-prime",
+  display: "swap",
+});
+
+const laBelleAurore = La_Belle_Aurore({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-whisper",
   display: "swap",
 });
 
@@ -65,9 +76,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${specialGothic.variable} ${archivo.variable} ${inter.variable} ${caveat.variable}`}
+      className={`${archivo.variable} ${bricolage.variable} ${onest.variable} ${courierPrime.variable} ${laBelleAurore.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

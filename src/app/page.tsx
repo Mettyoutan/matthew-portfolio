@@ -1,9 +1,8 @@
-import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
 import { Hero } from "@/components/hero";
+import { PortfolioSections } from "@/components/portfolio-sections";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { Work } from "@/components/work";
 import { accessibility } from "@/content/site";
 
 export default function Home() {
@@ -21,8 +20,7 @@ export default function Home() {
 
         <main id="main" tabIndex={-1} className="focus:outline-none">
           <Hero />
-          <Work />
-          <About />
+          <PortfolioSections />
           <Contact />
         </main>
 

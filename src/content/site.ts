@@ -28,15 +28,21 @@ export type SocialLink = ContentLink & {
 export type SectionLink = {
   label: string;
   href: string;
+  sectionId: "work" | "about" | "contact";
 };
 
+export type ProjectSlug = "wassist" | "techgadget" | "rentara";
+
 export type Project = {
-  slug: string;
+  slug: ProjectSlug;
   title: string;
+  tagline: string;
   summary: string;
   problem: string;
   stack: readonly string[];
   outcome: string;
+  architectureNotes: readonly string[];
+  demoCaption: string;
   repositoryUrl: string;
   demoUrl?: string;
   image: ImageAsset;
@@ -51,6 +57,35 @@ export type NowItem = {
   organisation: string;
   role: string;
   period: string;
+};
+
+export type WassistScenario = {
+  id: string;
+  sender: string;
+  message: string;
+  timestamp: string;
+  kind: "order" | "handoff";
+  orderCode?: string;
+  items: readonly { name: string; qty: number; subtotal: string }[];
+  total?: string;
+  stockAfter?: number;
+  stockBefore?: number;
+  note: string;
+};
+
+export type RentaraUnitStatus = "Available" | "Rented" | "Maintenance";
+
+export type RentaraModelDemo = {
+  id: string;
+  name: string;
+  category: string;
+  capacityLabel: string;
+  dailyRate: string;
+  units: readonly {
+    plate: string;
+    initialStatus: RentaraUnitStatus;
+    branch: string;
+  }[];
 };
 
 export const identity = {
@@ -76,6 +111,10 @@ export const accessibility = {
   homeLink: `${identity.name}, home`,
   navigationLabel: "Primary",
   menuLabel: "Menu",
+  closeMenuLabel: "Close menu",
+  closeDrawerLabel: "Close project details",
+  copyEmailLabel: "Copy email address",
+  copiedAnnouncement: "Email copied to clipboard",
 } as const;
 
 export const labels = {
@@ -83,9 +122,22 @@ export const labels = {
   now: "Now",
   problem: "Problem",
   outcome: "Outcome",
+  stack: "Stack",
+  architectureNotes: "Engineering notes",
+  inspectArchitecture: "Inspect architecture",
+  close: "Close",
+  interactivePreview: "Interactive preview",
+  sampleDataNote: "Sample workflow",
   repository: "Repository",
   liveDemo: "Live demo",
   email: "Email",
+  copyEmail: "Copy email",
+  copied: "Copied",
+  jakartaTime: "Jakarta",
+  clearFilter: "Clear filter",
+  usedIn: "Used in",
+  noMatchingProjects: "Part of my core toolkit across coursework and backend experiments.",
+  filteredBy: "Highlighting projects using",
 } as const;
 
 export const socials: ReadonlyArray<SocialLink> = [
@@ -109,9 +161,9 @@ export const socials: ReadonlyArray<SocialLink> = [
 ];
 
 export const navigation: ReadonlyArray<SectionLink> = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "#work", sectionId: "work" },
+  { label: "About", href: "#about", sectionId: "about" },
+  { label: "Contact", href: "#contact", sectionId: "contact" },
 ];
 
 const introduction =
@@ -150,30 +202,12 @@ export const work: {
 } = {
   heading: "Selected work.",
   intro:
-    "Three projects, each with the problem it solved and what the build changed. The code is on GitHub.",
+    "Three projects, each built around a concrete problem. Try the interactive workflow previews below, or open the architecture notes.",
   projects: [
-    {
-      slug: "techgadget",
-      title: "TechGadget",
-      summary:
-        "A production-shaped backend for a tech-gadget store: catalog, cart, orders, reviews, and admin.",
-      problem:
-        "Orders have to stay truthful after a product is repriced or deleted, while the API stays usable under abuse.",
-      stack: ["Java 25", "Spring Boot 4", "PostgreSQL", "Redis", "MinIO"],
-      outcome:
-        "Order line items snapshot the product at purchase; refresh tokens rotate; rate limits use a Redis sliding window; images are stored by key, not URL.",
-      repositoryUrl:
-        "https://github.com/Mettyoutan/techgadget-ecommerce-backend",
-      image: {
-        src: "/work/techgadget.svg",
-        alt: "Cover illustration for TechGadget: three layered API boxes connecting to a database cylinder.",
-        width: 1600,
-        height: 1000,
-      },
-    },
     {
       slug: "wassist",
       title: "Wassist",
+      tagline: "WhatsApp commerce assistant & owner dashboard",
       summary:
         "A WhatsApp commerce assistant for small sellers, with an owner dashboard for stock, orders, and revenue.",
       problem:
@@ -188,6 +222,12 @@ export const work: {
       ],
       outcome:
         "Chat messages become parsed orders; the owner sees stock, orders, and revenue in one dashboard; payment webhooks update status; a human handoff stays available.",
+      architectureNotes: [
+        "Incoming WhatsApp webhook messages are parsed into structured order drafts without blocking seller replies.",
+        "Midtrans webhook events reconcile payment status atomically against order records and product inventory in PostgreSQL.",
+        "Ambiguous or custom customer requests route cleanly to a human-handoff queue so sellers never lose context.",
+      ],
+      demoCaption: "Interactive preview · sample chat-to-order flow",
       repositoryUrl: "https://github.com/Mettyoutan/wassist",
       image: {
         src: "/work/wassist.svg",
@@ -197,8 +237,35 @@ export const work: {
       },
     },
     {
+      slug: "techgadget",
+      title: "TechGadget",
+      tagline: "Resilient e-commerce backend API",
+      summary:
+        "A production-shaped backend for a tech-gadget store: catalog, cart, orders, reviews, and admin.",
+      problem:
+        "Orders have to stay truthful after a product is repriced or deleted, while the API stays usable under abuse.",
+      stack: ["Java 25", "Spring Boot 4", "PostgreSQL", "Redis", "MinIO"],
+      outcome:
+        "Order line items snapshot the product at purchase; refresh tokens rotate; rate limits use a Redis sliding window; images are stored by key, not URL.",
+      architectureNotes: [
+        "Order line items copy product title and unit price at checkout so later catalog repricing or deletion never alters past receipts.",
+        "Redis sliding-window rate limiting caps burst traffic on sensitive endpoints before requests hit PostgreSQL.",
+        "Refresh token rotation invalidates reused tokens, and product media is referenced by object key in MinIO instead of brittle public URLs.",
+      ],
+      demoCaption: "Interactive preview · sample rate-limit & snapshot flow",
+      repositoryUrl:
+        "https://github.com/Mettyoutan/techgadget-ecommerce-backend",
+      image: {
+        src: "/work/techgadget.svg",
+        alt: "Cover illustration for TechGadget: three layered API boxes connecting to a database cylinder.",
+        width: 1600,
+        height: 1000,
+      },
+    },
+    {
       slug: "rentara",
       title: "Rentara",
+      tagline: "Car-rental domain & fleet API",
       summary:
         "A car-rental API that keeps the car model and the physical vehicle as separate domains.",
       problem:
@@ -206,6 +273,12 @@ export const work: {
       stack: ["NestJS", "TypeScript", "Prisma", "PostgreSQL"],
       outcome:
         "Separate car-model and vehicle modules, DTO-validated endpoints, seeded data, and Prisma migrations that keep the catalog consistent.",
+      architectureNotes: [
+        "Separates CarModel (marketing specs, category, daily rate) from FleetVehicle (license plate, branch, maintenance state).",
+        "NestJS module boundaries and DTO validation prevent booking payloads from mutating shared catalog definitions.",
+        "Schema evolution and deterministic seed data are tracked through versioned Prisma migrations.",
+      ],
+      demoCaption: "Interactive preview · sample domain model explorer",
       repositoryUrl:
         "https://github.com/Mettyoutan/rentara__car-rental-app",
       image: {
@@ -218,6 +291,136 @@ export const work: {
   ],
 };
 
+export const workDemos = {
+  wassist: {
+    inboxTitle: "Incoming WhatsApp",
+    parsedTitle: "Parsed Order & Stock",
+    triggerWebhookLabel: "Trigger Midtrans webhook",
+    resetWebhookLabel: "Reset payment",
+    awaitingPaymentLabel: "Awaiting payment",
+    paidStatusLabel: "Paid · 200 OK",
+    handoffStatusLabel: "Handed off to owner",
+    handoffNotice:
+      "Flagged for manual reply — customer asked a custom question.",
+    stockLabel: "Remaining stock",
+    scenarios: [
+      {
+        id: "coffee-order",
+        sender: "Rina · +62 812-xxx",
+        message: "Order 2x Kopi Susu Aren, deliver today",
+        timestamp: "10:42",
+        kind: "order",
+        orderCode: "#WA-104",
+        items: [{ name: "Kopi Susu Aren", qty: 2, subtotal: "Rp 56.000" }],
+        total: "Rp 56.000",
+        stockBefore: 14,
+        stockAfter: 12,
+        note: "Parsed into draft order; ready for Midtrans payment link.",
+      },
+      {
+        id: "bundle-order",
+        sender: "Dimas · +62 818-xxx",
+        message: "1x Matcha Latte + 2x Almond Croissant",
+        timestamp: "10:48",
+        kind: "order",
+        orderCode: "#WA-105",
+        items: [
+          { name: "Matcha Latte", qty: 1, subtotal: "Rp 32.000" },
+          { name: "Almond Croissant", qty: 2, subtotal: "Rp 64.000" },
+        ],
+        total: "Rp 96.000",
+        stockBefore: 9,
+        stockAfter: 6,
+        note: "Multi-item message grouped into a single checkout payload.",
+      },
+      {
+        id: "custom-handoff",
+        sender: "Sinta · +62 811-xxx",
+        message: "Can I book 25 boxes for Friday morning?",
+        timestamp: "10:53",
+        kind: "handoff",
+        items: [],
+        note: "Bulk inquiry bypasses auto-checkout and alerts the seller.",
+      },
+    ] satisfies ReadonlyArray<WassistScenario>,
+  },
+  techgadget: {
+    endpoint: "POST /api/orders",
+    windowLabel: "Redis sliding window",
+    limit: 5,
+    sendButtonLabel: "Send order request",
+    resetButtonLabel: "Reset window",
+    okStatusLabel: "201 Created",
+    limitedStatusLabel: "429 Too Many Requests — rate limit active",
+    repriceButtonLabel: "Reprice catalog (+20%)",
+    restoreButtonLabel: "Restore catalog price",
+    catalogTitle: "Live catalog item",
+    snapshotTitle: "Saved order snapshot",
+    itemSku: "TG-KEY-04",
+    itemName: "Mechanical Keyboard",
+    originalPrice: "Rp 1.490.000",
+    repricedPrice: "Rp 1.788.000",
+    snapshotLockedNote: "Immutable purchase-time snapshot",
+    snapshotFieldCatalog: "catalogPrice",
+    snapshotFieldLocked: "lockedUnitPrice",
+  },
+  rentara: {
+    catalogLabel: "CarModel (Catalog)",
+    fleetLabel: "FleetVehicle (Physical units)",
+    cycleHint: "Click any unit badge to cycle physical status",
+    models: [
+      {
+        id: "brio-rs",
+        name: "Honda Brio RS",
+        category: "City Hatchback",
+        capacityLabel: "5 seats",
+        dailyRate: "Rp 350.000 / day",
+        units: [
+          {
+            plate: "B 1428 RNT",
+            initialStatus: "Available",
+            branch: "Kemanggisan",
+          },
+          {
+            plate: "B 2091 RNT",
+            initialStatus: "Rented",
+            branch: "Senayan",
+          },
+          {
+            plate: "B 3310 RNT",
+            initialStatus: "Available",
+            branch: "Kemanggisan",
+          },
+        ],
+      },
+      {
+        id: "innova-zenix",
+        name: "Toyota Innova Zenix",
+        category: "Family MPV",
+        capacityLabel: "7 seats",
+        dailyRate: "Rp 750.000 / day",
+        units: [
+          {
+            plate: "B 8821 RNT",
+            initialStatus: "Available",
+            branch: "BSD",
+          },
+          {
+            plate: "B 8840 RNT",
+            initialStatus: "Maintenance",
+            branch: "Kemanggisan",
+          },
+          {
+            plate: "B 8904 RNT",
+            initialStatus: "Rented",
+            branch: "Senayan",
+          },
+        ],
+      },
+    ] satisfies ReadonlyArray<RentaraModelDemo>,
+  },
+} as const;
+
 export const hasWork = work.projects.length > 0;
 
 export const about = {
@@ -227,6 +430,13 @@ export const about = {
     label: "Get in touch",
     href: "#contact",
   } satisfies ContentLink,
+  clock: {
+    timeZone: "Asia/Jakarta",
+    cityLabel: "Jakarta, ID",
+    dayLabel: "Daylight",
+    eveningLabel: "Evening",
+    fallbackTime: "WIB",
+  },
   toolkits: [
     {
       label: "Languages",
@@ -272,3 +482,10 @@ export const meta = {
   description: introduction,
   url: "https://matthew.sclassbinus.com",
 } as const;
+
+export function findProjectsBySkill(skill: string): ReadonlyArray<Project> {
+  const normalized = skill.toLowerCase();
+  return work.projects.filter((project) =>
+    project.stack.some((entry) => entry.toLowerCase().includes(normalized)),
+  );
+}

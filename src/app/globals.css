@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f4e9d6;
-  --color-ink: #221e18;
-  --color-muted: #6b5f4e;
-  --color-ochre: #c9a25e;
-  --color-olive: #7e7a52;
-  --color-dusk: #1e3a47;
-  --color-dusk-muted: #c7b9a3;
+  --color-paper: #f5ecdc;
+  --color-paper-lifted: #fbf6eb;
   --color-rail: #eadcc4;
-  --color-sky: #2f6278;
-  --color-cream: #f7efdf;
-  --color-haze: #244655;
-  --color-whisper: #b7c6c8;
+  --color-ink: #262019;
+  --color-muted: #655847;
+  --color-ochre: #c69346;
+  --color-ochre-soft: #e9d4aa;
+  --color-olive: #6c7249;
+  --color-olive-tint: #ecefe2;
+  --color-dusk: #18323f;
+  --color-dusk-elevated: #214252;
+  --color-dusk-muted: #c8bca8;
+  --color-sky: #2c647d;
+  --color-sky-blend: #3d7d98;
+  --color-haze: #1f4c61;
+  --color-cream: #f8f1e3;
+  --color-status-ok: #266b47;
+  --color-status-ok-bg: #dff1e6;
+  --color-status-ok-dark: #7de0ab;
+  --color-status-warn: #9a520c;
+  --color-status-warn-bg: #f9ead2;
+  --color-status-warn-dark: #f2be72;
+  --color-status-err: #b43939;
+  --color-status-err-dark: #f28b82;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-special-gothic), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-poster: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-accent: var(--font-caveat), ui-serif, Georgia, serif;
+  --font-accent: var(--font-whisper), Georgia, serif;
+  --font-mono: var(--font-courier-prime), ui-monospace, monospace;
 
-  --text-h2: clamp(2.25rem, 4.4vw, 3.75rem);
-  --text-h2--line-height: 1;
+  --text-h2: clamp(2.25rem, 4.4vw, 3.65rem);
+  --text-h2--line-height: 1.02;
   --text-h3: clamp(1.5rem, 2.4vw, 1.875rem);
   --text-h3--line-height: 1.15;
   --text-body: 17px;
@@ -41,14 +54,14 @@
   --tracking-h2: -0.03em;
   --tracking-h3: -0.02em;
   --tracking-wordmark: -0.02em;
-  --tracking-label: 0.16em;
+  --tracking-label: 0.14em;
 
   --container-display: 54rem;
   --container-hero: 32rem;
   --container-hero-block: 54rem;
-  --container-whisper: 18.5rem;
-  --container-contact: 12ch;
-  --container-copy: 47ch;
+  --container-whisper: 22rem;
+  --container-contact: 13ch;
+  --container-copy: 48ch;
 }
 
 @layer base {
@@ -63,6 +76,16 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
     caret-color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -95,6 +118,7 @@
   ::-webkit-scrollbar-thumb {
     background: var(--color-muted);
     border: 2px solid var(--color-paper);
+    border-radius: 9999px;
   }
 }
 
@@ -112,10 +136,28 @@
     }
   }
 
+  .studio-canvas {
+    background-color: var(--color-paper);
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-ink) 9%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+
+  .dusk-atmosphere {
+    background-color: var(--color-dusk);
+    background-image: radial-gradient(
+      ellipse 65% 55% at 15% 0%,
+      color-mix(in oklab, var(--color-sky) 32%, transparent),
+      transparent 70%
+    );
+  }
+
   .nav-link {
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: 2.5rem;
     font-size: var(--text-label);
     line-height: var(--text-label--line-height);
     letter-spacing: var(--tracking-label);
@@ -127,29 +169,29 @@
 
   .whisper {
     font-family: var(--font-accent);
-    font-size: 24px;
-    line-height: 1.25;
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    line-height: 1.35;
     letter-spacing: 0.01em;
-    color: var(--color-whisper);
+    color: color-mix(in oklab, var(--color-cream) 94%, transparent);
   }
 
   .hero-title {
     font-family: var(--font-poster);
-    font-size: clamp(3.25rem, 16.4vw, 4rem);
+    font-size: clamp(3.25rem, 15vw, 4.25rem);
     font-weight: 600;
-    font-stretch: 78.5%;
-    line-height: 0.714;
-    letter-spacing: -0.031em;
+    font-stretch: 80%;
+    line-height: 0.84;
+    letter-spacing: -0.028em;
   }
 
   @media (min-width: 1024px) {
     .hero-title {
-      font-size: clamp(6.25rem, 9.72vw, 8.75rem);
-      line-height: 0.786;
+      font-size: clamp(5.25rem, 8.6vw, 7.75rem);
+      line-height: 0.86;
     }
 
     .whisper {
-      color: color-mix(in oklab, var(--color-ink) 65%, transparent);
+      text-shadow: 0 1px 14px color-mix(in oklab, var(--color-dusk) 55%, transparent);
     }
   }
 
@@ -169,7 +211,7 @@
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-decoration-color: var(--color-ochre);
-    text-underline-offset: 3px;
+    text-underline-offset: 4px;
     transition: text-decoration-color 150ms ease-out;
   }
 
@@ -202,6 +244,5 @@
   ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }
