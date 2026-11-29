@@ -45,10 +45,11 @@ Load skills in this order:
    CSS-first `@theme` config. Every colour, type, and spacing value comes
    from a token; no raw hex values in components.
 
-Precedence: the current spec (GitHub issue #5 for About, #4 for the rest) and
-the accepted ADRs in `docs/adr/` win over any skill's generic default. The brief
-pins Open Sky, the 1240px shell, the palette, the type scale, the illustrated
-character, and the no-entrance-motion rule; skills inform execution, not
+Precedence: `DESIGN.md`, `PRODUCT.md`, and the accepted ADRs in `docs/adr/`
+(including `docs/adr/0009-living-storybook-interactive-redesign.md`) pin the
+Living Storybook × Open Sky visual world, the 1240px shell, the warm palette,
+the 5-font scale, the illustrated character, interactive `Workflow Preview`
+components, and accessible reduced-motion rules; skills inform execution, not
 direction. The content scope and non-visual requirements live in `PRODUCT.md`.
 
 Before calling UI work done:

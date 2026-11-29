@@ -8,10 +8,12 @@ web
 
 ## Stack
 
-Next.js 16 with the App Router, TypeScript in strict mode, and Tailwind CSS v4
-configured CSS-first. Static rendering, deployed to Vercel. The visual direction
-was replaced in GitHub issue #4 (Open Sky). The content scope and non-visual
-requirements live in this brief.
+Next.js 16 with the App Router, TypeScript in strict mode, Tailwind CSS v4
+configured CSS-first, and `motion` (Framer Motion) wrapped in
+`MotionConfig reducedMotion="user"`. Statically prerendered page with
+focused client interactivity, deployed to Vercel. The visual direction evolved
+from GitHub issue #4 (Open Sky) into Living Storybook (`ADR-0009`). The content
+scope and non-visual requirements live in this brief.
 
 ## Users
 
@@ -57,42 +59,53 @@ administrator controls the DNS record for the subdomain.
 
 ## Capabilities and Constraints
 
-- One static page with four sections: Hero, Work, About, and Contact. The
-  toolkit and current education live inside About; Certifications and GitHub
-  Contributions are out of scope for this pass.
+- One statically prerendered page with four sections: Hero, Work, About, and
+  Contact, enriched with client interactivity (`motion` + React state).
+  Certifications and GitHub Contributions remain out of scope.
 - The Hero uses the illustrated character at work on a grassy hill. The portrait
   is removed from the shipped bundle; the source photo stays private in assets.
-- Work presents three real projects, each with problem, stack, outcome, a local
-  16:10 cover, and a repository URL.
-- About contains a thesis heading, one short first-person bio, and a Toolkit
-  Index with three plain toolkit groups and a Now entry for current education.
-  There is no separate background block.
-- Contact is a dusk panel with email, GitHub, and LinkedIn; the footer shares the
-  panel.
-- The header carries Work, About, and Contact. Social links live in Contact and
-  the footer, not in the header.
-- Content lives in one typed module (`src/content/site.ts`); components contain
-  no copy.
-- Project entries require slug, title, summary, problem, stack, outcome,
-  repository URL, optional demo URL, and an image with alt text. The build fails
-  on invalid content; TypeScript is the validation seam.
-- Images are local: the hero illustration is 2752×1536 webp, project covers are
-  16:10, and every image has alt text. No remote image URLs.
+- Work presents three real projects, each with summary, problem, stack,
+  outcome, architecture notes, an interactive sample `Workflow Preview`, a
+  slide-over `Architecture Drawer`, and a repository URL.
+- About contains a thesis heading, a hydration-safe live Jakarta (`Asia/Jakarta`)
+  clock, one short first-person bio, and an interactive `Toolkit Index` whose
+  skill pills highlight matching projects in Work alongside a `Now` entry for
+  current education. There is no separate background block.
+- Contact is a dusk panel with email, one-click `Copy email` (`aria-live`),
+  GitHub, and LinkedIn; the footer shares the panel.
+- The header uses a dual-layer structure (`Hero` sky bar + `Floating Dock`
+  capsule with `#hero-title` hysteresis) carrying Work, About, and Contact, plus
+  an accessible React-controlled mobile `Navigation Panel`. Social links live in
+  Contact and the footer, not in the header.
+- Content and sample preview scenarios live in one typed module
+  (`src/content/site.ts`); components contain no copy.
+- Project entries require slug, title, tagline, summary, problem, stack,
+  outcome, architectureNotes, demoCaption, repository URL, optional demo URL,
+  and an image with alt text. The build fails on invalid content; TypeScript
+  is the validation seam.
+- Images are local: the hero illustration is 2752×1536 webp, legacy project
+  covers live in `public/work/` as 16:10 SVGs, and every image has alt text.
+  No remote image URLs.
 - The hero is served from a 2752×1536 webp derived from a 3x Upscayl export.
   Replace it when a native high-resolution render exists.
 - On desktop (`>= 1024px`) with `prefers-reduced-motion: no-preference`, the Hero
   Field layers a pre-rendered 15-second seamless `<video>` loop
   (`public/hero-field-loop.webm` and `.mp4`) over `hero-field.webp` as its
-  poster; mobile and reduced-motion keep the static illustration (ADR-0008).
-- Small cream text over the illustration requires same-hue scrims; the pale
-  horizon does not pass AA on its own. The current lighter scrim is an
-  owner-approved exception to AA for the hero text (ADR-0005). The whisper is
-  24px and switches to ink at 65% on desktop (ADR-0006).
-- The mobile hero uses a solid deep-sky text panel and a 4:3 image band; the
-  desktop hero uses the image behind the text. The illustration fills the full
-  first viewport; the Work section starts at its bottom edge without overlap.
-- No client components: the mobile menu is a native disclosure and the page is
-  statically rendered. No new dependencies.
+  poster and pauses offscreen; mobile and reduced-motion keep the static
+  illustration (ADR-0008).
+- Small cream text over the illustration uses same-hue scrims (`dusk/35` top and
+  `haze/55 → sky/25` left); the pale horizon does not pass AA on its own
+  (ADR-0005). The whisper renders in cream (`94%`) with a soft desktop dusk
+  text-shadow (`La Belle Aurore`, updated from ADR-0006 in ADR-0009).
+- The mobile hero uses a solid deep-sky text panel with a top gradient feather
+  (`from-sky via-sky/75`) blending into a 4:3 image band; the desktop hero uses
+  the image behind the text. Work begins with a `28px` rounded `.studio-canvas`
+  top edge (`-mt-6`) beneath the illustration.
+- Focused client interactivity: `motion` (Framer Motion) wrapped in
+  `MotionConfig reducedMotion="user"`, `Workflow Preview` demos,
+  `Architecture Drawer`, interactive `Toolkit Index` filtering, live Jakarta
+  clock, and React-controlled mobile `Navigation Panel`, while keeping `/`
+  statically prerendered (`○ /`).
 - English copy. Code, identifiers, and comments in English; conversations with
   Matthew in Indonesian.
 - Performance budget: Lighthouse mobile at least 90 across categories, LCP under
@@ -104,11 +117,13 @@ administrator controls the DNS record for the subdomain.
 - Name: Matthew. Public identity as a full-stack developer in the making, based
   in Jakarta, currently studying Computer Science at BINUS.
 - The site speaks in first person, plainly, without inflated claims.
-- Visual world: Open Sky. Warm paper, deep ink, sun ochre, olive, dusk, and the
-  illustration's blue. Archivo condensed hero, Special Gothic 700 section
-  display, Inter body, Caveat whisper. A full-bleed illustrated hero, a paper
-  Work section, a cream Toolkit Index inside About, no portrait, no raised
-  buttons, no entrance animation.
+- Visual world: Living Storybook × Open Sky (`ADR-0009`). Warm paper (`#f5ecdc`,
+  `#fbf6eb`), deep ink (`#262019`), sun ochre (`#c69346`), olive (`#6c7249` /
+  `#ecefe2`), dusk (`#18323f`), and sky (`#2c647d`). `Archivo` condensed hero,
+  `Bricolage Grotesque` display/wordmark, `Onest` body/UI, `Courier Prime` data,
+  and `La Belle Aurore` whisper. A full-bleed illustrated hero, interactive
+  `Workflow Preview` showcases in Work, interactive `Toolkit Index` inside About,
+  and purposeful GPU-composited motion that respects `prefers-reduced-motion`.
 - The reference's journal sections, copy, quote, and hand-drawn icons are not
   copied. The four-column index grammar is reused inside About as the Toolkit
   Index, which holds real content, not navigation. The hero line "look up. stay
@@ -119,16 +134,19 @@ administrator controls the DNS record for the subdomain.
 - `assets/my-portfolio-hero-section-image.jpeg` — the supplied hero illustration
   and character. The shipped copy is `public/hero-field.webp`, upscaled from the
   supplied source.
-- GitHub issue #4 — the Open Sky spec, four-section scope, and this pass's
+- GitHub issue #4 — the Open Sky spec, four-section scope, and baseline
   acceptance criteria.
 - GitHub issue #5 — the About spec, thesis bio, and Toolkit Index acceptance
   criteria.
 - GitHub issue #6 — the desktop Hero Field 15-second seamless video loop spec.
 - `docs/adr/0003-open-sky.md` — the visual-world replacement decision.
-- `docs/adr/0004-hero-reframe.md` — the Section Rail retirement and type system.
+- `docs/adr/0004-hero-reframe.md` — the Section Rail retirement and baseline type system.
 - `docs/adr/0007-about-toolkit-index.md` — the Toolkit Index decision.
 - `docs/adr/0008-hero-field-loop.md` — the desktop pre-rendered Hero Field loop
   decision.
+- `docs/adr/0009-living-storybook-interactive-redesign.md` — the Living Storybook
+  typography, `motion`, interactive `Workflow Preview` / `Architecture Drawer`,
+  and dual-layer `Floating Dock` decision.
 - `https://github.com/Mettyoutan/techgadget-ecommerce-backend` — TechGadget.
 - `https://github.com/Mettyoutan/wassist` — Wassist.
 - `https://github.com/Mettyoutan/rentara__car-rental-app` — Rentara.
@@ -158,7 +176,7 @@ every image, AA contrast for all text, reduced-motion support, decorative icons
 hidden from assistive technology, no horizontal scrolling at 200% zoom, and full
 content access without JavaScript.
 
-Known exception: the lighter hero scrim of 2026 leaves cream hero text at roughly
-2.3–4.1:1 and the desktop ink whisper at about 3.2:1. Matthew chose the
-composition after the measurements were shown; ADR-0005 and ADR-0006 record the
-tradeoffs. Every surface outside the hero still targets AA.
+Known exception: the lighter hero scrim keeps the illustration luminous over
+the horizon (`ADR-0005`), and the `Whisper` now renders in cream (`94%`) with a
+soft dusk text-shadow at desktop (`ADR-0009`, updating `ADR-0006`). Every
+surface outside the hero targets AA.

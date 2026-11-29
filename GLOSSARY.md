@@ -15,8 +15,7 @@ Section 01: headline, Whisper, dan aksi. Tidak ada portrait.
 _Avoid_: Landing, header, banner
 
 **Whisper**:
-Satu kalimat pendukung di bawah headline Hero, diset Caveat 24px dengan warna
-whisper. Bukan body copy, bukan tagline.
+Satu kalimat pendukung bergaya tulisan tangan di bawah headline Hero. Bukan body copy, bukan tagline.
 _Avoid_: Subtitle, caption, intro
 
 **Character**:
@@ -60,6 +59,18 @@ _Avoid_: Section Rail, Toolkit rail, skills grid, tech stack table
 Kolom keempat Toolkit Index: pendidikan yang sedang berjalan (BINUS University,
 Computer Science). Bukan Experience, bukan CV.
 _Avoid_: Background, current role, timeline
+
+**Floating Dock**:
+Bilah navigasi ringkas berbentuk kapsul yang muncul saat pengunjung menggulir melewati headline Hero, agar tautan Section tetap mudah dijangkau.
+_Avoid_: Sticky navbar, floating bar, scrolled header
+
+**Workflow Preview**:
+Pratinjau interaktif berdata sampel di dalam setiap proyek Work untuk memperagakan cara kerja sistem tanpa backend nyata.
+_Avoid_: Live demo, widget, playground, mockup
+
+**Architecture Drawer**:
+Panel geser samping untuk membaca rincian masalah, hasil, catatan arsitektur, dan tautan repositori suatu proyek tanpa meninggalkan halaman.
+_Avoid_: Modal, popup, case-study dialog, sidebar
 
 ## Copy
 
